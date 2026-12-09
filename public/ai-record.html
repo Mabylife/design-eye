@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI 開發紀錄｜設計眼力比一比</title>
+<style>
+:root { --paper:#f2efe7; --sheet:#fbfaf6; --ink:#17150f; --soft:#55503f; --rule:rgb(23 21 15 / .16); --proof:#c8321a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+main { overflow-wrap:anywhere; max-width:860px; margin:0 auto; padding:48px 20px 96px; }
+h1 { font-family:"Noto Serif TC","PMingLiU",serif; font-size:34px; font-weight:900; margin:0 0 8px; line-height:1.25; }
+.lede { background:var(--sheet); border:1px solid var(--rule); border-top:3px solid var(--ink); padding:20px 24px; margin:24px 0 40px; }
+.lede p { margin:.4em 0; }
+.lede dl { display:grid; grid-template-columns:7em 1fr; gap:6px 12px; margin:12px 0 0; }
+.lede dt { color:var(--soft); } .lede dd { margin:0; overflow-wrap:anywhere; }
+a { color:var(--proof); }
+.msg { padding:18px 0; border-top:1px solid var(--rule); }
+.msg header { display:flex; gap:12px; align-items:baseline; margin-bottom:6px; }
+.msg time { font:13px "IBM Plex Mono",ui-monospace,monospace; color:var(--soft); }
+.user b { color:var(--proof); }
+.user .plain { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--sheet); border-left:3px solid var(--proof); padding:10px 14px; }
+.claude p { margin:.5em 0; } .claude .h { font-weight:700; margin-top:1em; }
+.claude ul { margin:.4em 0; padding-left:1.4em; } .claude li.sub { margin-left:1.4em; list-style:circle; }
+table { border-collapse:collapse; width:100%; margin:.8em 0; font-size:14px; display:block; overflow-x:auto; }
+th,td { border-bottom:1px solid var(--rule); padding:6px 10px; text-align:left; vertical-align:top; }
+th { border-bottom-color:var(--ink); }
+code,pre { font:13px "IBM Plex Mono",ui-monospace,monospace; background:#e8e3d7; }
+code { padding:1px 4px; overflow-wrap:anywhere; } pre { padding:12px; overflow-x:auto; }
+details.tools { margin:4px 0 4px; font-size:14px; color:var(--soft); }
+details.tools summary { cursor:pointer; padding:4px 0; }
+details.tools ol { margin:4px 0 8px; padding-left:2em; overflow-wrap:anywhere; }
+details summary { cursor:pointer; }
+.note { text-align:center; color:var(--soft); font-size:14px; border-top:1px dashed var(--rule); padding:16px 0; margin:0; }
+</style>
+</head>
+<body>
+<main>
+<h1>AI 開發紀錄：設計眼力比一比</h1>
+<p style="color:var(--soft);margin:0">自然與人工智慧導論 期末專題　A 班第 14 組　王子云</p>
+<section class="lede">
+<p><b>這份頁面的用途：</b>這是王子云與 Claude Code 開發本網站的完整對話紀錄備份。原始對話在 claude.ai，需要登入 Claude 帳號才能查看；為了讓老師不用登入也能查閱，另外匯出成這個網頁。能登入時請以原始連結為準。</p>
+<p><b>怎麼產生的：</b>由程式直接從 Claude Code 的原始對話紀錄檔逐則轉出，未經改寫。王子云的訊息與 Claude 的回覆都是原文；Claude 執行的操作（讀寫檔案、執行指令、部署與測試）只列出一行摘要，可展開查看，指令的完整輸出未收錄。對話過長時系統會自動摘要後繼續，該處有標示。</p>
+<p><b>遮蔽：</b>交件 API 金鑰與個人連結代碼（課程規定不得出現在分享紀錄）、網站後台密碼、email、組員學號，皆以［已遮蔽］取代。</p>
+<dl>
+<dt>原始對話</dt><dd><a href="https://claude.ai/code/cshk_01RAfY96qY3vh7FWhujHynGLHSAHD1iamideYfMcSLkYuU">https://claude.ai/code/cshk_01RAfY96qY3vh7FWhujHynGLHSAHD1iamideYfMcSLkYuU</a>（需登入）</dd>
+<dt>網站</dt><dd><a href="https://design-eye.vercel.app">https://design-eye.vercel.app</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/Mabylife/design-eye">https://github.com/Mabylife/design-eye</a></dd>
+<dt>期間</dt><dd>12/09 08:30 至 12/09 10:22（2026 年，UTC+8）</dd>
+<dt>內容</dt><dd>王子云訊息 21 則、Claude 回覆 48 則、操作 203 次</dd>
+<dt>匯出時間</dt><dd>2026/12/09 10:22（UTC+8）；匯出之後的對話不在本頁</dd>
+</dl>
+</section>
+<article class="msg user"><header><b>王子云</b><time>12/09 08:30</time></header><details><summary>開始做 關於設計的部分 不要等我介入 自己去找一些可以用的元件庫  # 自然與人工智慧導論 期末專題「設計眼力比一比」交接  給 Claude Code 的背景資料。使用者是王子云（Maby），本組交件代表，回覆一律用繁體中文。  ## 1. 緊急程度  報告日期是 **2026/12/09（今天）**。11/25 之…（展開全文，共 3436 字）</summary><div class="plain">開始做 關於設計的部分 不要等我介入 自己去找一些可以用的元件庫
+
+# 自然與人工智慧導論 期末專題「設計眼力比一比」交接
+
+給 Claude Code 的背景資料。使用者是王子云（Maby），本組交件代表，回覆一律用繁體中文。
+
+## 1. 緊急程度
+
+報告日期是 **2026/12/09（今天）**。11/25 之後的進度沒有紀錄：不確定 repo、Vercel、Supabase 是否已建立，也不確定網站做到哪裡。開工前先跟 Maby 確認現況，或直接檢查本機 repo 與交件 API 的狀態，不要假設任何東西已經存在。
+
+## 2. 基本資料
+
+| 項目 | 內容 |
+|---|---|
+| 課程 | 自然與人工智慧導論（中原大學），老師網站 yinchen.tw |
+| 組別 | A 班第 14 組 |
+| 組員 | ［學號已遮蔽］ 游丞崴、［學號已遮蔽］ 伍子朗、［學號已遮蔽］ 王治甯、［學號已遮蔽］ 王子云（交件代表） |
+| 題目 | 設計眼力比一比 |
+| 參考講義 | https://yinchen.tw/_sites/yinchen-final-project/week-10-final-project-zh-TW.pdf |
+
+### 個人指南連結（含金鑰，禁止 commit、禁止寫進任何公開檔案）
+
+```
+https://yinchen.tw/zh-TW/courses/ai/final-project?member=［已遮蔽］&amp;lang=zh-Hant-TW#key=［交件金鑰已遮蔽］
+```
+
+指南頁（11/18 的 v1.1 版）是正式規則來源。正式交件需要哪些欄位，以頁面當下內容為準；開工時先完整讀一次（頁面是 JS 渲染，要等 networkidle）。
+
+## 3. 交件 API
+
+端點：`https://yinchen.tw/api/yinchen/final-project`
+Header：`Authorization: Bearer &lt;金鑰，即上面連結 #key= 後的字串&gt;`
+
+1. `GET`：回傳目前草稿內容與 `revision`。
+2. `PUT`：body 為 `{ &quot;revision&quot;: &lt;目前版本&gt;, &quot;draft&quot;: { ... } }`，成功後 revision 加 1。
+
+目前狀態（11/25 送出，revision = 1）：
+
+```json
+{
+  &quot;title&quot;: &quot;設計眼力比一比&quot;,
+  &quot;designSummary&quot;: &quot;一個測試設計眼力的互動測驗網站。玩家在限時內判斷字體、找出版面錯誤（對齊、間距、層級）、比較兩個設計的優劣，答完會看到得分與每題解析。使用對象是想練設計直覺的學生與一般大眾；報告時讓台下同學掃 QR code 一起作答，排行榜即時顯示在投影幕上。選這個題目，是因為組員都是商設系，可以把本科的設計知識變成題目，而不是做一般的介紹網站。後台提供題庫管理，可新增、編輯、刪除題目，前台即時更新。視覺會先由組員定好字體、色彩與版面規範（DESIGN.md），再交給 AI Agent 實作，避免千篇一律的 AI 預設風格。技術預定為 Vue 3 + Supabase，部署在 Vercel。組員王子云有約兩年 Vue 3 前端開發與網站部署經驗，會負責架構與部署，並帶其他組員以各自的 GitHub 帳號完成分工。本次草稿先提交題目與規劃，可操作的網站初版將於本週內完成並部署到 Vercel，期末呈現完整作品。&quot;
+}
+```
+
+草稿當時故意留空的欄位：網站網址、GitHub repo、建庫人、部署人、組員分工與 commit、AI 估分（groupEstimate）。只填有證據的內容，不要捏造。
+
+**任何 PUT 送出前，都要先把完整 JSON 給 Maby 看過並取得同意。**
+
+## 4. 評分結構
+
+| 項目 | 分數 | 拿滿條件 |
+|---|---|---|
+| 正式提交 | 60 | 老師確認收件 |
+| 作品上線 | 10 | Vercel 公開網址可以正常開啟 |
+| 管理／資料功能 | 10 | 管理介面能新增、編輯、刪除，變更要真的保存，前台跟著更新。可以不做登入 |
+| 個人貢獻 | 10 | 每位組員至少一筆用自己 GitHub 帳號的 commit 並 push，本人講得出改了什麼 |
+| 完成度與創意 | 10 | 視覺、操作體驗、內容完整度、創意 |
+
+其他規則：
+
+1. 改善紀錄至少三項，每項要有前後證據（截圖加 commit）。
+2. repo 必須公開，所以金鑰、`.env`、Supabase service key 都不能進 repo。前端只能用 anon key，並設好 RLS。
+3. 只存 localStorage 不算「變更有保存」，換裝置或無痕視窗就失效。
+
+## 5. 產品規格（已向老師承諾的內容）
+
+### 前台
+1. 限時測驗，題型三類：判斷字體、找出版面錯誤（對齊、間距、層級）、比較兩個設計的優劣。
+2. 作答結束顯示得分與每題解析。
+3. 報告時台下掃 QR code 一起作答，排行榜即時顯示在投影幕上（預定用 Supabase Realtime）。
+
+### 後台
+題庫管理：新增、編輯、刪除題目，前台即時更新。
+
+### 技術
+Vue 3（Composition API）+ Vite + Supabase，部署到 Vercel。Maby 熟 Vue 3 與 Pinia，寫純 JS，沒用過 TypeScript。
+
+### 參考玩法
+Can&#x27;t Unsee（兩個介面挑設計較好的）、Kern Type（調字距和標準答案比分）。
+
+## 6. 設計要求
+
+Maby 是商設系學生，明確要求網站「看起來是設計過的，不是 AI 生成的」。要避開的 AI 預設樣式：紫色漸層、Inter 字體、三欄卡片、emoji 當圖示、AI 編的假內容。
+
+11/25 討論過的工具組合：
+
+| 角色 | 資源 | 用途 |
+|---|---|---|
+| 核心規範 | 自寫 DESIGN.md（格式參考 Google Stitch） | 字體、色彩、網格由 Maby 決定後寫入，不套別人的品牌 |
+| 主力 skill | pbakaus/impeccable | 實作與 audit、polish |
+| 動效 | emilkowalski/skill | 答對、答錯的回饋動畫 |
+| 驗收 | Vercel Web Interface Guidelines | 無障礙、鍵盤、表單、效能檢查；修改前後的結果可直接當改善紀錄 |
+| 中文排版 | sivan/heti 赫蹏 | 說明頁、結果頁的中西文混排 |
+
+不建議 ui-ux-pro-max 和直接套 awesome-design-md，本質是套模板。視覺決定以 Maby 為準，skill 只負責執行與檢查。
+
+## 7. 分工限制
+
+另外三位組員幾乎沒有技術基礎，由 Maby 帶。原本的分工構想是每人出約 10 題、負責一類題型，各自用自己的帳號 commit。如果時間不夠，至少要確保每人有一筆自己帳號的真實 commit，且內容是他講得出來的（例如新增自己出的題目、改一段文案），並為每人準備一兩句「我改了什麼」的說明。不要用 Maby 的帳號代替組員 commit，也不要偽造 author。
+
+## 8. 今天可能需要的產出
+
+依現況決定優先順序，先確認再做：
+
+1. 網站可上線、後台 CRUD 可保存（10 + 10 分，最優先）。
+2. 四位組員各自的 commit。
+3. 三項改善紀錄與前後證據。
+4. 報告用的 QR code 與排行榜投影頁。
+5. 簡報與每位組員的講稿（報告約 10–15 分鐘）。
+6. 正式交件 JSON，經 Maby 確認後才 PUT。
+
+## 9. 與 Maby 協作的方式
+
+1. 繁體中文、精簡，不奉承，有問題直接講。
+2. 資訊不足時先停下來問，不要猜。
+3. 環境名稱寫全名：Vivobook Arch、Vivobook Windows、ROG Windows。
+4. Markdown 檔不要用「- **標籤**：值」這種粗體標籤清單。</div></details></article>
+<details class="tools"><summary>Claude 執行了 5 個操作</summary><ol><li>執行指令：Inspect working directory and tooling</li><li>執行指令：Check candidate npm packages and versions</li><li>執行指令：Fetch referenced design skill repos for guidance</li><li>執行指令：Read Vercel guidelines and clone skill repos</li><li>執行指令：Skim impeccable craft floor and emil skill</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:31</time></header><p>目前工作區是空的（沒有 repo，GitHub token 也失效），所以我直接在本機從零建立 Vue 3 專案與設計系統，接下來寫 DESIGN.md 和元件。</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Skim animation guidance for easing values</li><li>執行指令：Scaffold Vue project and install libraries</li><li>執行指令：Inspect scaffold, heti CSS, fonts and reka exports</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:32</time></header><p>Now writing DESIGN.md (the design spec).</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>寫入檔案：/home/user/design-eye/DESIGN.md</li><li>執行指令：Write design tokens, base styles, font imports</li><li>執行指令：Write Supabase schema, env example, client</li><li>執行指令：Create sample question SVG illustrations</li><li>執行指令：Write sample questions and Pinia stores</li><li>執行指令：Write component styles and decorative components</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:34</time></header><p>設計系統（tokens、按鈕、表單、對話框樣式）已寫好，現在寫頁面骨架與測驗畫面。</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Write app shell, router, entry and config</li><li>執行指令：Write home and not-found views</li><li>執行指令：Write font loader and question media component</li><li>寫入檔案：/home/user/design-eye/src/views/PlayView.vue</li><li>寫入檔案：/home/user/design-eye/src/views/BoardView.vue</li><li>執行指令：Replace hacky rank color selector with classes</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:36</time></header><p>前台三頁（首頁、作答、排行榜／投影頁）寫好了，現在寫後台題庫管理（用 Reka UI 的對話框、下拉、單選、Toast）。</p></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>寫入檔案：/home/user/design-eye/src/components/QuestionForm.vue</li><li>寫入檔案：/home/user/design-eye/src/views/AdminView.vue</li><li>執行指令：Build the project to check for errors</li><li>執行指令：Check fontsource subsetting for Noto Sans TC</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:37</time></header><p>The single-subset CJK files are 1.4 MB each; switching to the weight files that are split by unicode-range so browsers only download the chunks they need.</p></article>
+<details class="tools"><summary>Claude 執行了 7 個操作</summary><ol><li>執行指令：Switch to unicode-range split fonts and rebuild</li><li>執行指令：Fix weight, check contrast ratios, start dev server</li><li>執行指令：Run Playwright through every page and capture screenshots</li><li>執行指令：Fix clone of reactive object and rerun screenshots</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/d-home.png</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/d-feedback.png</li><li>執行指令：List screenshot sizes</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:39</time></header><p>截圖檢查中：桌機首頁和作答回饋正常，手機版有 2px 水平溢出，接著看其他頁。</p></article>
+<details class="tools"><summary>Claude 執行了 10 個操作</summary><ol><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/d-q3.png</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/d-stage.png</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/d-edit.png</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/m-feedback.png</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/m-result.png</li><li>執行指令：Apply mobile fixes and re-verify widths</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/shots/m-admin.png</li><li>執行指令：Label mobile admin table cells and rebuild</li><li>執行指令：Write README and copy screenshots into project</li><li>傳送檔案給使用者：d-home.png、d-feedback.png、d-stage.png、m-feedback.png、DESIGN.md</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:41</time></header><p>設計部分做完了：一份視覺規範 DESIGN.md，加上套用這份規範、可以跑的網站前後台。目前只在這個雲端容器裡，還沒進 git、也沒部署。</p>
+<p><b>現況</b>：容器一開始是空的，沒有 repo；GitHub token 也失效了。所以我查不到 11/25 之後有沒有建好 repo、Vercel、Supabase。專案是從零建在 <code>/home/user/design-eye</code>。</p>
+<p class="h">設計方向：校樣（Proof）</p>
+<p>整站借用印刷校樣的語言：</p>
+<ul><li><b>紙張和墨色</b>：偏暖的紙白底、單一墨色。</li><li><b>強調色</b>：只有校對紅一種。</li><li><b>裁切線</b>：每一題四角加裁切線，像一張校樣。</li><li><b>頁尾彩蛋</b>：一條 CMYK 色彩導表，只當小彩蛋。</li></ul>
+<p>字體用思源宋體當標題、思源黑體當內文，分數用 Instrument Serif，計時器和題號用 IBM Plex Mono。沒用紫色漸層、Inter、三欄卡片、emoji。</p>
+<p class="h">採用的元件庫</p>
+<table><tr><th>需求</th><th>採用</th><th>理由</th></tr><tr><td>對話框、下拉、單選、Toast</td><td>Reka UI</td><td>只提供鍵盤操作和無障礙功能，沒有預設外觀，樣式全部照 DESIGN.md</td></tr><tr><td>圖示</td><td>Phosphor Icons</td><td>線條粗細一致</td></tr><tr><td>中文排版</td><td>赫蹏 heti</td><td>解析和說明文字的中西文混排</td></tr><tr><td>計時、鍵盤、localStorage</td><td>VueUse</td><td></td></tr><tr><td>投影頁 QR code</td><td>qrcode.vue</td><td></td></tr></table>
+<p>沒用 Element Plus、Vuetify 這類整套 UI 庫，因為它們的預設長相一眼就認得出來，就是你要避開的套模板感。</p>
+<p class="h">已完成的頁面</p>
+<ul><li><b>首頁</b> <code>/</code></li><li><b>作答</b> <code>/play</code>：每題 20 秒；答對蓋「正確」章、答錯選項會晃一下並畫紅線；可以按 1–4 或 A、B 作答。</li><li><b>結果頁</b>：顯示分數，並逐題列出解析。</li><li><b>排行榜</b> <code>/board</code></li><li><b>投影頁</b> <code>/stage</code>：左邊大 QR code，右邊即時排行。</li><li><b>題庫管理</b> <code>/admin</code>：新增、編輯、刪除題目，刪除前會先確認。</li><li><b>資料庫腳本</b> <code>supabase/schema.sql</code>：建表、RLS 權限規則和即時同步。網站已寫好讀寫 Supabase 的程式，填入金鑰就會改用 Supabase；沒填時會用範例題，並在頁面上提示變更不會保存。</li></ul>
+<p><b>檢查結果</b>：</p>
+<ul><li><code>npm run build</code> 成功。</li><li>用瀏覽器在桌機和手機尺寸跑完整流程，沒有報錯。手機版原本有 2px 橫向溢出，已修正。</li><li>文字對比都過 4.5:1，輸入框提示字原本只有 3.45:1，已調深。</li></ul>
+<p class="h">要注意的地方</p>
+<ul><li><b>範例題要換掉</b>：6 題範例題的作者都標成「範例」，只是讓畫面有東西，正式題目要由組員出。</li><li><b>後台任何人都能改題庫</b>：課程允許不做登入，所以題庫開放任何人新增、修改、刪除。報告當天如果有人亂改，事後可以把那三條權限刪掉，改成只能讀。</li><li><b>中文字型較大</b>：已改用切片版本，瀏覽器只下載用到的字。</li></ul>
+<p class="h">卡住、需要你處理的</p>
+<ul><li><b>還沒部署</b>：建 GitHub repo、Supabase 專案、Vercel 部署都要用你的帳號，我這裡沒有可用的登入。</li><li><b>沒有 commit</b>：我刻意沒有替任何人 commit，第一筆 commit 由你用自己的帳號送。</li><li><b>DESIGN.md 第 10 節有四個待你決定的項目</b>：要不要用校樣概念、校對紅的色值、標題用宋體還是黑體、秒數與計分方式。</li></ul>
+<p>截圖在 <code>docs/screenshots/</code>，可以先拿來當改善紀錄的「改善前」。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 08:46</time></header><div class="plain">給我手機連結</div></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>工具：guide</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:47</time></header><p>先打包一個手機可直接開的預覽版（發布成只有你看得到的 claude.ai 連結），需要改成 hash 路由、字體改走 Google Fonts。</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Add artifact preview build mode and build both variants</li><li>執行指令：List preview build files</li><li>執行指令：Test preview build under a subpath</li><li>執行指令：Check asset paths in preview index</li><li>執行指令：Test preview build with vite preview</li><li>工具：publish_files</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:48</time></header><p>手機可以開這個連結（要登入你的 claude.ai 帳號，目前只有你看得到）：</p>
+<p>https://claude.ai/artifact/Pad8wCy9zCxVbWG9Nn9HRy</p>
+<p>這是給你看設計用的預覽版，不是正式網站：</p>
+<ul><li><b>用的是範例題</b>：沒有連資料庫，6 題都是範例。分數和後台改的題目只存在當下的分頁，重新整理就會消失。</li><li><b>字體改從 Google Fonts 載入</b>：預覽頁面只能從那裡抓字體。正式版仍然用自己架的字體，兩邊長相一樣。</li><li><b>投影頁的 QR code 掃了打不開</b>：它指向預覽頁本身的網址，要等部署到 Vercel 後才會指到正確的作答頁。</li></ul>
+<p>正式版的 build 不受影響，仍然是一般網址路由、字體自架。我已用手機尺寸實際操作過預覽版：從首頁進入作答、輸入暱稱開始答題，頁面都正常，沒有錯誤。</p>
+<p>要讓台下同學也能掃碼作答，還是得部署到 Vercel 並接上 Supabase，這一步需要用你的 GitHub、Vercel、Supabase 帳號。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 08:51</time></header><div class="plain">幾點
+1. 擴充題庫 要大概二十題 題目不用猜著出 也可以直接去爬各種資源 看一下新手常見錯誤啊什麼的
+2. 然後猜字體的部分 只用經典有名的字體 不然連我都猜不出來</div></article>
+<details class="tools"><summary>Claude 執行了 5 個操作</summary><ol><li>載入工具</li><li>網路搜尋：common beginner graphic design layout mistakes alignment spacing hierarchy typography</li><li>網路搜尋：新手 排版 常見錯誤 對齊 留白 層級 字體</li><li>網路搜尋：typography mistakes widows orphans rivers justified text faux bold stretched type beginners</li><li>執行指令：Check which fonts Google Fonts serves</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:52</time></header><p>Fonts confirmed. Now generating the question images (SVG) for layout and comparison questions.</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Generate question SVGs and rename sample files</li><li>執行指令：Fix stretched title size and render contact sheet</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/gen/sheet.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:53</time></header><p>圖都正常。現在寫 20 題的題目資料與解析。</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Write 20-question seed bank and update imports</li><li>執行指令：Balance question types per round, generate seed SQL, build</li><li>執行指令：Play rounds and capture font specimen screenshots</li><li>執行指令：Restart dev server and play rounds</li><li>執行指令：Fix script and rerun play test</li><li>執行指令：Combine font specimen screenshots</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:56</time></header><p>題庫 20 題已寫好並實測可玩，正在檢查字體題在手機上的實際樣子。</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/gen/fonts.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:56</time></header><p>手機上樣張字會在單字中間斷行，改成依容器寬度縮放字級、不換行。</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Scale specimen to container width and retest</li><li>執行指令：Rebuild montage from new screenshots</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/gen/fonts.png</li><li>執行指令：Size specimen by character count and retest</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/gen/fonts.png</li><li>執行指令：Read DESIGN.md section 7</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:58</time></header><p>更新 DESIGN.md 與 README 的出題規則，然後重新發布手機預覽。</p></article>
+<details class="tools"><summary>Claude 執行了 2 個操作</summary><ol><li>執行指令：Update docs, build both variants, list preview files</li><li>工具：publish_files</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 08:59</time></header><p>題庫已擴充到 20 題，手機預覽已更新，連結不變：https://claude.ai/artifact/Pad8wCy9zCxVbWG9Nn9HRy</p>
+<p>每輪抽 10 題，三種題型輪流出，避免一輪抽不到某一類。我用手機尺寸實際玩過三輪，沒有報錯。</p>
+<p class="h">20 題內容</p>
+<table><tr><th>題型</th><th>題數</th><th>考什麼</th></tr><tr><td>判斷字體</td><td>7</td><td>西文：Garamond、Bodoni、Courier、Baskerville；中文：明體、楷體、圓體</td></tr><tr><td>找出錯誤</td><td>8</td><td>對齊、層級、字體用太多、文字被拉長、孤字、對比不足、圖說位置不清（親密性），另有一題「沒有錯誤」</td></tr><tr><td>比較優劣</td><td>5</td><td>名片留白、行距、長文置中或靠左、按鈕主次、網格間距；正解 A、B 交錯</td></tr></table>
+<p>找出錯誤和比較優劣的錯誤類型，是從幾篇新手設計錯誤清單裡整理出來的，各篇反覆出現的就是這幾類。每題都附解析，說明錯在哪、該怎麼改。</p>
+<p class="h">字體題的取捨</p>
+<p>選項只放大家聽過的經典字體，中文只考四大類（明體、黑體、楷體、圓體），干擾選項刻意挑外觀差很多的。</p>
+<p>有一個限制要先說：Helvetica、Futura、Times New Roman 是商用字體，網站沒有授權可以直接顯示，所以只能當錯誤選項，不能當正解。正解都用有免費復刻版的經典字體（例如 EB Garamond、Bodoni Moda），解析裡註明了畫面是復刻版。如果一定要考 Helvetica，做法是在 Mac 上打字截圖，當圖片題出。</p>
+<p>另外修掉一個手機版的問題：字樣原本會在單字中間斷行（例如 Hamburgefonsti / v），現在字級會依字數自動縮放，不再斷行。</p>
+<p class="h">要注意</p>
+<ul><li><b>「字體用太多」那題</b>：圖裡的楷體、Impact、手寫體是用手機或電腦內建的字型畫的，Android 上可能被換成別的字。換掉後還是看得出好幾種字體，但效果會比較弱。</li><li><b>作者欄位</b>：這 20 題的作者都標成「初版題庫」。組員要拿到個人貢獻分，還是需要各自新增或修改題目並用自己的帳號 commit，不能把這批題目算成他們出的。</li><li><b>接上 Supabase 之後</b>：先執行 <code>supabase/schema.sql</code> 建表，再執行 <code>supabase/seed.sql</code>，這 20 題就會匯入資料庫。</li><li>DESIGN.md 第 7 節已加上出題規則，例如字體題只考經典字體、比較題正解要交錯。</li></ul>
+<p>參考來源：</p>
+<ul><li><a href="https://www.adobe.com/express/learn/blog/common-graphic-design-mistakes">Adobe Express：常見設計錯誤</a></li><li><a href="https://www.nobledesktop.com/blog/common-graphic-design-mistakes">Noble Desktop：新手設計師常犯的 12 個錯誤</a></li><li><a href="https://www.svgator.com/blog/graphic-design-mistakes/">SVGator：設計錯誤</a></li><li><a href="https://pagination.com/fix-typography-rivers-widows-orphans/">Pagination：Rivers、Widows、Orphans</a></li><li><a href="https://www.whatfontis.com/blog/typography-mistakes/">WhatFontIs：字體排印錯誤</a></li><li><a href="https://www.woshipm.com/pd/245558.html">woshipm：20 個新手排版誤區</a></li></ul></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:01</time></header><div class="plain">Vercel帳號好了 連到GitHub 還需要我做什麼嗎</div></article>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:01</time></header><p>要，還差三件事。程式碼目前只在我這邊的雲端容器裡，GitHub 上還沒有，Vercel 也就還沒有東西可以部署。</p>
+<p class="h">1. 建 GitHub repo（你做，約 1 分鐘）</p>
+<p>在 GitHub 新建一個 repo，名稱例如 <code>design-eye</code>：</p>
+<ul><li>設成 <b>Public</b>（課程規定 repo 要公開）。</li><li>README、.gitignore、License <b>都不要勾</b>，保持空的，否則第一次推送會衝突。</li></ul>
+<p>建好後把 <code>帳號/repo名稱</code> 告訴我。我會把 repo 接進這個環境，系統會跳出確認視窗請你同意，之後由我推上去。</p>
+<p class="h">2. 第一筆 commit 用誰的名義</p>
+<p>我不會自己決定 commit 的作者。有兩個做法：</p>
+<table><tr><th>做法</th><th>說明</th></tr><tr><td>A. 我推，作者寫你</td><td>你給我 GitHub 帳號名稱，我用你帳號的 noreply 信箱（<code>帳號@users.noreply.github.com</code>）當作者。程式是你主導、我協助寫的，commit 訊息會註明 AI 協作。</td></tr><tr><td>B. 你自己推</td><td>我把專案打包給你，你在 Vivobook Windows 或 ROG Windows 上用自己的 git 推。比較慢，但完全是你本人操作。</td></tr></table>
+<p>組員的 commit 不受影響，之後一樣各自用自己的帳號送。</p>
+<p class="h">3. Supabase（你做，約 5 分鐘）</p>
+<ul><li>到 supabase.com 新建專案，區域選 Northeast Asia (Tokyo) 或 Singapore。</li><li>打開 SQL Editor，先執行 <code>supabase/schema.sql</code>，再執行 <code>supabase/seed.sql</code>。這兩份檔案的內容我可以直接貼給你。</li><li>到 Project Settings → API，記下 <b>Project URL</b> 和 <b>anon public key</b>。</li><li class="sub">不要用 service_role key，那把金鑰可以繞過所有權限。</li></ul>
+<p class="h">之後在 Vercel</p>
+<ul><li>Import 那個 GitHub repo，Framework 選 Vite。</li><li>在 Environment Variables 填兩個變數：<code>VITE_SUPABASE_URL</code> 和 <code>VITE_SUPABASE_ANON_KEY</code>。</li><li>按 Deploy。</li></ul>
+<p>部署完把網址給我，我會測：前台作答、後台新增／編輯／刪除題目後重新整理和換裝置是否還在、排行榜即時更新、投影頁的 QR code 有沒有指到正確網址。</p>
+<p>先回我兩件事：repo 名稱，以及 commit 要用 A 還是 B。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:03</time></header><div class="plain">A，repo 是 maby/design-eye</div></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>工具：add_repo</li><li>執行指令：Check whether the repo and account exist publicly</li><li>工具：read_documentation</li><li>執行指令：Initialize git, stage files, scan for secrets</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:03</time></header><p>還推不上去：這個環境的 GitHub 權限碰不到 <code>maby/design-eye</code>，接 repo 時被拒絕了。原因可能是你還沒把 GitHub 帳號連到 Claude，或者 Claude 的 GitHub App 還沒裝到這個 repo。</p>
+<p>需要你做兩件事：</p>
+<ul><li><b>開放 repo 權限</b>：到 https://claude.ai/connect-github 連結你的 GitHub 帳號，並把 Claude GitHub App 裝到 <code>maby/design-eye</code>（可以只選這一個 repo）。</li><li><b>給我你的 noreply 信箱</b>：到 GitHub 的 Settings → Emails，找「Keep my email addresses private」下面那個地址，格式是 <code>數字+maby@users.noreply.github.com</code>，貼給我。</li><li class="sub">一定要用帶數字的版本，commit 才會算在你的帳號上；不帶數字的寫法，2017 年後註冊的帳號不會被認到。</li><li class="sub">這個信箱本來就會公開在 commit 紀錄裡，沒有隱私問題。</li></ul>
+<p>我這邊已經準備好了：本機 git 初始化完成，61 個檔案已加入暫存，也檢查過了，沒有金鑰、<code>.env</code> 或指南連結混進去。你回覆後，我就用你的名義提交第一筆 commit（訊息註明 AI 協作），推到 <code>main</code>。</p>
+<p>如果權限開完我這邊還是接不上，可能要開一個新的 session、在開始時就選這個 repo。真的遇到再說。</p>
+<p>Supabase 不用等 GitHub，可以先去建專案，執行那兩份 SQL。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:06</time></header><div class="plain">ok好了 關於push
+去看一下課程規則 (透過api)
+有沒有提到貢獻是怎麼樣判斷的
+因為老師本來就希望我們vibe code
+所以我的判斷是push者不會是主要判斷點
+去讀一下規範</div></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>執行指令：Render course guide page and search contribution rules</li><li>執行指令：Read scoring, contribution, and version sections</li><li>工具：add_repo</li><li>執行指令：Create the initial local commit</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:07</time></header><p>I&#x27;ve made the first commit locally, but pushing failed: this session still can&#x27;t reach <code>maby/design-eye</code> on GitHub. Possible causes, roughly most to least likely:</p>
+<ul><li><b>The GitHub username isn&#x27;t <code>maby</code></b>: check the repo URL in your browser. It should be <code>github.com/&lt;username&gt;/design-eye</code>. If the username part is different, tell me.</li><li><b>The Claude GitHub App wasn&#x27;t given access to this repo</b>: on GitHub, go to Settings → Applications → Installed GitHub Apps → Claude → Configure, and check that <code>design-eye</code> is in the repository list.</li><li><b>This session started before you connected GitHub</b>: access is set when a session starts, so this session may not see it even after you fixed things. In that case, start a new session with <code>design-eye</code> selected. My local commit won&#x27;t carry over, but I&#x27;ve already sent the steps to set it up again, and redoing it takes a few minutes.</li></ul>
+<p>Check 1 and 2 first, then tell me. I&#x27;ll try again, and if it still fails, we&#x27;ll go with 3.</p>
+<p>Supabase doesn&#x27;t depend on any of this, so you can go set it up now if you haven&#x27;t yet.</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:08</time></header><div class="plain">https://github.com/Mabylife/design-eye</div></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>工具：add_repo</li><li>執行指令：Add remote, check it is empty, push main</li><li>執行指令：Inspect existing remote commit</li><li>執行指令：Rebase onto remote initial commit</li><li>執行指令：Resolve README, finish rebase, set author, push</li><li>工具：register_repo_root</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:08</time></header><p>Code is pushed to https://github.com/Mabylife/design-eye.</p>
+<p>You&#x27;d already created an <code>Initial commit</code> (just a README) on GitHub, so I put my commit on top of it and replaced that README with the project one. The <code>main</code> branch now has two commits, both under your account: <code>Maby Wang &lt;［email 已遮蔽］&gt;</code>. I used the name and email from your initial commit so GitHub links both commits to you. This email will be visible publicly in the repo. The commit message credits AI collaboration.</p>
+<p>Next, deploy on Vercel:</p>
+<ul><li><b>Import the repo:</b> in Vercel, choose Add New → Project and import <code>Mabylife/design-eye</code>. The framework should be detected as Vite automatically; don&#x27;t change any build settings.</li><li><b>Set up Supabase:</b> you can do this either way.</li><li class="sub"><b>Option A (simpler):</b> after importing, go to the project&#x27;s Storage tab and connect Supabase. The environment variables are written for you, but the variable names may not match what our code expects. Once it&#x27;s set up, tell me the variable names and I&#x27;ll adapt the code.</li><li class="sub"><b>Option B:</b> create the project yourself at supabase.com. In the Vercel project, under Settings → Environment Variables, add two variables: <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>. Use the anon key, not the service_role key.</li><li><b>Create tables and load the question bank:</b> in Supabase&#x27;s SQL Editor, run <code>supabase/schema.sql</code> first, then <code>supabase/seed.sql</code>. Both files are in the repo.</li><li><b>Redeploy:</b> after adding the environment variables, redeploy once, then send me the live URL.</li></ul>
+<p>Once I have the URL, I&#x27;ll test it against the v1.3 checks in the course guide. The key one is whether, after you add, edit, or delete a question in one browser, refreshing a different browser shows the same result. I&#x27;ll record what I tested and the results, so you can use it as evidence for your submission.</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:12</time></header><div class="plain">部屬好了 我有連接supabase 你確認一下</div></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Probe likely Vercel URLs for the deployment</li><li>執行指令：Check deployed bundle for Supabase config</li><li>執行指令：Show current Vite config</li><li>執行指令：Map Vercel Supabase env names and verify no secret leak</li><li>執行指令：Commit and push the env fix</li><li>執行指令：Poll deployment until Supabase URL appears</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:12</time></header><p>Redeploy 後已讀到 Supabase。接著檢查資料表與題庫是否已建立。</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Query Supabase tables with the public anon key</li><li>執行指令：Locate the anon key near the URL in the bundle</li><li>執行指令：Query Supabase tables with the anon key</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:13</time></header><p>網站有連上 Supabase 了，但資料庫裡還沒有資料表，SQL 要你在 Supabase 執行一次。</p>
+<table><tr><th>項目</th><th>結果</th></tr><tr><td>網站</td><td>https://design-eye.vercel.app 可以開啟</td></tr><tr><td>前端讀到 Supabase</td><td>原本沒讀到，已修好並推送，Vercel 自動重新部署後已生效</td></tr><tr><td>前端用的金鑰</td><td>確認是 anon（公開用），不是 service_role，打包檔裡也沒有任何管理用金鑰</td></tr><tr><td><code>questions</code>、<code>scores</code> 資料表</td><td><b>還不存在</b>，查詢回傳 404</td></tr></table>
+<p>原本沒讀到的原因：Vercel 的 Supabase 整合寫入的變數叫 <code>NEXT_PUBLIC_SUPABASE_URL</code>，我們的程式只認 <code>VITE_</code> 開頭的名稱。我改了 <code>vite.config.js</code>，讓它只把網址和 anon key 這兩個公開值帶進前端。這一筆已推上 GitHub（commit <code>5afbd5b</code>），可以當作第一項改善紀錄：問題是正式站沒連上資料庫，修正方式如上，驗證方式是檢查線上打包檔。</p>
+<p class="h">請你做</p>
+<p>到 Supabase 專案的 SQL Editor，依序執行這兩個檔案，各按一次 Run：</p>
+<ul><li>https://github.com/Mabylife/design-eye/blob/main/supabase/schema.sql</li><li class="sub">建立兩張資料表、設定存取權限，並開啟即時更新。</li><li>https://github.com/Mabylife/design-eye/blob/main/supabase/seed.sql</li><li class="sub">匯入 20 題題庫。</li></ul>
+<p><b>這兩個檔案各只能執行一次。</b> schema.sql 重跑會因為權限規則已存在而報錯；seed.sql 重跑會讓 20 題重複一份。</p>
+<p>跑完跟我說，我接著用兩個獨立瀏覽器實測：新增、修改、刪除題目後，另一邊重新整理要看到一樣的結果，清掉瀏覽器資料後資料也要還在。另外會測排行榜的即時更新。測試結果整理成驗收紀錄，可以直接放進交件。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:15</time></header><div class="plain">好了</div></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Verify tables and seeded questions exist</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:15</time></header><p>資料表與 20 題都在了（字體 7、版面 8、比較 5）。現在用兩個獨立瀏覽器環境在正式站跑完整驗收。</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Run cross-browser CRUD and realtime test on production</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:16</time></header><p>刪除那一步沒過，先查是操作還是權限的問題。</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Check test row and try delete through API</li><li>執行指令：Look up the test question row</li><li>執行指令：Retry UI delete with exact dialog button</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:16</time></header><p>找到真的 bug：按下確認刪除時，對話框先關閉、把「要刪的題目」清空了，刪除函式才執行，所以讀到 null。本機測試時沒涵蓋到刪除流程。修正中。</p></article>
+<details class="tools"><summary>Claude 執行了 6 個操作</summary><ol><li>執行指令：Fix delete dialog state and test locally</li><li>執行指令：Make row labels unique and retest delete locally</li><li>執行指令：Push fix, update e2e script, wait for deploy</li><li>執行指令：Wait until AdminView fix is live</li><li>執行指令：Rerun full production verification</li><li>執行指令：Confirm final DB state and list evidence screenshots</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:23</time></header><p>驗收全部通過，正在整理驗收紀錄並推上 GitHub。</p></article>
+<details class="tools"><summary>Claude 執行了 2 個操作</summary><ol><li>讀取檔案：/home/user/design-eye/docs/verification/5-B-board-realtime.png</li><li>執行指令：Write verification record and push</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:23</time></header><p>正式站 https://design-eye.vercel.app 已經驗收過，課程 v1.3 要求的跨瀏覽器測試全部通過。中間抓到一個刪除題目的 bug，修好後重跑一次才全部通過。</p>
+<p>我用三個互不共用資料的瀏覽器環境測：A 是桌機，B 是手機尺寸，C 是完全沒有本機資料的新環境。</p>
+<table><tr><th>步驟</th><th>結果</th></tr><tr><td>讀到雲端題庫 20 題，沒有「尚未連接資料庫」提示</td><td>通過</td></tr><tr><td>A 新增題目，B 重新整理後看得到</td><td>通過</td></tr><tr><td>A 修改題目，B 重新整理後看到新內容</td><td>通過</td></tr><tr><td>C 開啟後讀得到題目（等於清掉本機資料後仍在）</td><td>通過</td></tr><tr><td>A 作答送出分數，B 停在排行榜，不用重新整理就出現新成績</td><td>通過</td></tr><tr><td>A 刪除題目，B 重新整理後消失，題庫回到 20 題</td><td>修正後通過</td></tr><tr><td>重新部署後資料還在</td><td>通過：測試資料在 09:15 建立，09:20 重新部署後仍讀得到</td></tr></table>
+<p>第一次跑的時候，刪除失敗。原因是按下確認刪除時，對話框先把「要刪的題目」清空了，刪除程式才執行。我修好後推上 GitHub（commit <code>2b29b46</code>），等 Vercel 重新部署完再跑一次，全部通過。</p>
+<p>測試題已經刪掉，題庫是原本的 20 題。驗收紀錄和 7 張截圖在 repo 的 <code>docs/verification/</code>，可以直接放進交件。</p>
+<p>到目前為止有三筆修改，可以當改善紀錄（規定至少三項）：</p>
+<ul><li><b>正式站沒連上資料庫</b>：變數名稱對不上，已修正，打包檔裡確認讀到 Supabase。</li><li><b>後台刪除失敗</b>：已修正，有前後兩次的驗收結果。</li><li><b>手機版字樣在單字中間斷行</b>：改成依字數縮放字級，有手機截圖。不過這一筆發生在 GitHub 建立之前，沒有獨立的 commit，只能用前後截圖當證據。</li></ul>
+<p>需要你處理的：</p>
+<ul><li><b>刪掉兩筆測試成績</b>：排行榜上有兩筆「測試-可刪」。資料庫規則不允許從網站刪分數，請到 Supabase 的 Table Editor 打開 <code>scores</code> 表手動刪掉，報告前一定要刪。</li><li><b>後台要不要加管理密碼</b>：目前任何人都能改題庫，報告時台下也可能進後台亂改。規則也寫了「依作品需求限制誰能新增、修改、刪除」。你決定要不要加，加的話大約 10 分鐘。</li></ul>
+<p>接下來可以做簡報、分工表和每人的講稿。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:26</time></header><div class="plain">全部可以連上去了
+我的想法是 主站 那個網頁 輸入密碼可以進去後台 啊我會需要跟同學展示後台功能 所以還要預設隱藏題目答案
+
+然後掃QRCODE作答 所以要特別注意手機端的RWD
+另外 在設計上 參考 https://github.com/felipebasurto/unslop-ui</div></article>
+<details class="tools"><summary>Claude 執行了 8 個操作</summary><ol><li>執行指令：Clone unslop-ui reference repo and list files</li><li>執行指令：Read unslop-ui skill and surface reference</li><li>執行指令：Add admin password SQL, focus-mode state and admin store</li><li>執行指令：Route admin writes through password-checked RPCs</li><li>讀取檔案：/home/user/design-eye/src/views/AdminView.vue</li><li>讀取檔案：/home/user/design-eye/src/views/AdminView.vue</li><li>執行指令：Add admin login, answer masking, and clear-scoreboard</li><li>執行指令：Hide answers inside the edit form until revealed</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:28</time></header><p>後台密碼與答案遮罩做好了，接著改前台：作答時隱藏選單（手機專注模式）、拿掉頂部的題庫管理入口，並套用 unslop-ui 的文案清理。</p></article>
+<details class="tools"><summary>Claude 執行了 5 個操作</summary><ol><li>執行指令：Update shell, home, and board per new requirements</li><li>執行指令：Mobile focus mode, scroll-to-feedback, hover gating, copy cleanup</li><li>執行指令：Run phone-size play and admin flow checks at 360 and 390 widths</li><li>執行指令：Combine mobile screenshots for review</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/live/m/combo.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:30</time></header><p>手機上比較題的 B 圖會被擠出第一屏，換下一題時畫面也停在上一題的捲動位置。修正中。</p></article>
+<details class="tools"><summary>Claude 執行了 5 個操作</summary><ol><li>執行指令：Fit compare images to viewport, reset scroll per question, retest</li><li>執行指令：Inspect compare button sizes on iPhone viewport</li><li>執行指令：Size compare images by viewport height and retest</li><li>執行指令：Check build and view media styles</li><li>執行指令：Fix CSS brace and rule order, rebuild, retest</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:33</time></header><p>字體題與版面題在 640 高的小手機上，最後一個選項還會略超出第一屏。縮小手機版的樣張區與選項高度（仍保持 48px 點擊範圍）。</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Tighten mobile specimen and option sizing, retest</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:33</time></header><p>對話連結我記下了，之後填交件時用（你那欄的 AI 開發紀錄，最多 2 個連結，需要決定放哪兩個，交件前再確認）。先把手機版收尾。</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Measure how far options overflow the first screen</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/live/m/ip-找出錯誤.png</li><li>執行指令：Move mobile overrides to end of styles and retest</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:35</time></header><p>全部題型在 360×640 與 iPhone 13 尺寸都能一屏看完題目和所有選項。看一下截圖確認畫面。</p></article>
+<details class="tools"><summary>Claude 執行了 2 個操作</summary><ol><li>執行指令：Combine final mobile screenshots</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/live/m/combo.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:35</time></header><p>手機版畫面都正常。現在補 DESIGN.md 的對應規則，然後推上 GitHub。</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Document rules, commit and push</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:36</time></header><p>已推上 GitHub（commit <code>938fb21</code>），Vercel 會自動重新部署。後台密碼還需要你在 Supabase 執行一段 SQL 才會生效。</p>
+<p class="h">這次的改動</p>
+<p><b>後台入口與密碼</b></p>
+<ul><li>頂部選單拿掉了「題庫管理」，改從頁尾的「管理」進入，要先輸入密碼。</li><li>密碼在資料庫端檢查：拿掉了前台直接寫入題庫的權限，改成只能透過會驗證密碼的資料庫函式寫入。所以就算有人拿到前端的公開金鑰，也改不了題庫。</li><li>輸入一次後，同一個分頁內都不用再輸入，關掉分頁就要重輸。</li></ul>
+<p><b>答案預設遮住</b></p>
+<ul><li>題目列表的答案欄顯示斜線底紋。</li><li>編輯視窗裡，正解圓點看不出是哪個；字體名稱和解析是模糊的，點進欄位才會清楚。</li><li>按「顯示答案」才會全部顯示，每次進後台都會重新遮住。</li><li>另外加了「清空排行榜」，報告前可以用它清掉測試成績。</li></ul>
+<p><b>手機作答</b></p>
+<ul><li>作答中隱藏選單和頁尾，只留站名。</li><li>在 360×640（小台 Android）和 390×664（iPhone 13）兩種尺寸都測過：三種題型的題目、圖片和全部選項都在第一屏內，不用捲動。比較題的 A、B 圖會依螢幕高度縮小。</li><li>作答後自動捲到解析和「下一題」，換題時回到題目頂端。</li><li>點過的選項在手機上不會一直停在 hover 狀態。</li></ul>
+<p><b>依 unslop-ui 清理</b></p>
+<ul><li>拿掉按鈕上的箭頭、首頁的「PROOF 01」和作答時的旁白提示。</li><li>「LIVE」改成「即時更新中」，而且只在即時連線成功時才出現。</li><li>結果頁評語改成直接陳述，例如「答對一半左右，細節還會漏看。」</li><li>除了頁面大標題，其他標題從 900 降到 700。</li></ul>
+<p>規則已補進 DESIGN.md 第 11 到 13 節。</p>
+<p>有一個限制：「孤字」那題的圖在手機上縮得比較小，文字很細，要雙指放大才看得清楚最後一行的「解。」。其他題沒有這個問題。</p>
+<p class="h">請你做</p>
+<ul><li>在 Supabase SQL Editor 打開 <code>supabase/admin.sql</code>，把最後一行的「請改成你的密碼」換成真正的密碼，按 Run。<b>改過的版本不要存回 repo</b>，因為 repo 是公開的。</li><li>在跑這段 SQL 之前，正式站的後台會登不進去。部署完成後請盡快跑。</li><li>之後要換密碼，只要重跑最後那段 <code>insert … on conflict</code>。</li></ul>
+<p>跑完之後，要我重跑正式站的跨瀏覽器驗收（現在寫入要帶密碼）有兩個做法：</p>
+<ul><li>先設一個臨時密碼給我，我測完你再改成正式密碼；</li><li>或你自己用兩個瀏覽器照 <code>docs/verification/README.md</code> 的步驟測一次。</li></ul>
+<p class="h">交件用的對話連結</p>
+<p>規則是每人最多 2 個連結，你這欄目前有三段候選：</p>
+<ul><li>初步討論</li><li>Claude Code 交接</li><li>這個 Claude Code session</li></ul>
+<p>這個 session 最能看出你提需求、和 AI 討論、除錯的過程，建議放「初步討論」加「這個 session」。決定後，我在交件 JSON 裡填 <code>aiRecordUrls</code>，送出前會先給你看完整內容。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:39</time></header><div class="plain">SQL跑好了 密碼是 ［後台密碼已遮蔽］
+這個對話只會有老師看到 不會外流 所以密碼你直接拿去測</div></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Wait for deploy and probe database permissions</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:39</time></header><p>刪除類的探測被擋下了（合理，萬一權限設錯會刪到真題庫）。改用不會造成損害的方式檢查：只對不存在的 id 測刪除，並只用密碼檢查函式。</p></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>執行指令：Wait for deploy and run non-destructive permission checks</li><li>執行指令：Confirm direct update is blocked using a no-op write</li><li>執行指令：Add login steps and run production verification</li><li>執行指令：Apply login edits correctly and rerun verification</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:41</time></header><p>全部通過，排行榜的測試成績也一併清空了。更新驗收紀錄並推上 GitHub。</p></article>
+<details class="tools"><summary>Claude 執行了 2 個操作</summary><ol><li>執行指令：Update verification record and push</li><li>讀取檔案：/home/user/design-eye/docs/verification/0-A-masked.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:41</time></header><p>我用你給的密碼在正式站跑完一輪完整驗收，全部通過，驗收紀錄已推上 GitHub（commit <code>056eb08</code>）。</p>
+<table><tr><th>項目</th><th>結果</th></tr><tr><td>錯誤密碼</td><td>進不去，顯示「密碼不對，再試一次。」</td></tr><tr><td>正確密碼</td><td>進得去，題庫 20 題，答案欄全部遮住</td></tr><tr><td>A 新增、修改題目，B 重新整理</td><td>都看得到最新內容</td></tr><tr><td>全新瀏覽器環境（沒有本機資料）登入</td><td>讀得到測試題</td></tr><tr><td>A 作答，B 停在排行榜</td><td>不用重新整理就出現新成績</td></tr><tr><td>A 刪除題目，B 重新整理</td><td>題目消失，題庫回到 20 題</td></tr><tr><td>後台清空排行榜</td><td>B 那邊的排行榜也變空</td></tr></table>
+<p>另外直接用前端公開的金鑰測資料庫權限：</p>
+<ul><li>直接改題目：影響 0 筆，無法繞過後台。</li><li>錯誤密碼：資料庫回傳不通過。</li><li>存密碼的資料表：外部讀不到。</li></ul>
+<p>測試時新增的題目已刪掉，舊的「測試-可刪」成績和這次的測試成績也都清空了。現在題庫是原本的 20 題，排行榜是空的，報告時從零開始。</p>
+<p>截圖和逐步結果在 <code>docs/verification/</code>，可以直接拿去當「管理／資料功能」的證據。密碼沒有寫進任何檔案或截圖：截圖裡的密碼欄是遮蔽狀態，repo 裡的 <code>admin.sql</code> 仍然是佔位文字。</p>
+<p>有一個小問題，你決定要不要改：投影時答案遮住後，同類題目的題目文字幾乎都一樣（例如 4 題都是「這段字樣是哪一套經典字體？」），台下分不出是哪一題。可以在每列加一張題目圖的小縮圖或字樣預覽，大約 10 分鐘可以做好。</p>
+<p>接下來還沒做的：</p>
+<ul><li>簡報</li><li>分工表</li><li>每人的講稿</li><li>交件 JSON</li></ul>
+<p>交件 JSON 送出前，會先把完整內容給你確認。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:45</time></header><div class="plain">你看的到對話連結裡面的對話嗎</div></article>
+<details class="tools"><summary>Claude 執行了 2 個操作</summary><ol><li>執行指令：Try opening the shared conversation links</li><li>執行指令：Retry share link with longer render wait</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:46</time></header><p>看不到，連結裡的內容我讀不出來。</p>
+<p>我用瀏覽器打開兩個連結，都被 claude.ai 的 Cloudflare 機器人驗證擋下，只顯示「Performing security verification」，沒有對話內容。我不會試著繞過這個驗證。</p>
+<p>連結本身應該沒問題，被擋是因為我這邊是自動化瀏覽器。交件前請你自己用無痕視窗打開確認一次，老師是用一般瀏覽器開，看到的會跟你無痕視窗裡一樣。</p>
+<p>如果你需要我參考裡面的內容，例如寫講稿時要引用你當初怎麼提需求，可以用這幾種方式給我：</p>
+<ul><li>直接貼上那段對話文字。</li><li>從 claude.ai 匯出成 Markdown 或 PDF，放進 repo 外的資料夾給我讀。不要放進 repo，因為 repo 是公開的。</li><li>截圖給我。</li></ul>
+<p>交件 JSON 的 <code>aiRecordUrls</code> 只需要填連結，不需要我讀過內容，所以不影響交件。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:48</time></header><details><summary>初步討論  ```` 自然與人工智慧導論的期末報告  王子云同學你好！ 組別 A 班第 14 組｜報告日期 2026/12/09  請把下面的完整個人連結貼給自己的 AI Agent，告訴它你想做什麼。它會帶你做網站、準備簡報和交件。  https://yinchen.tw/zh-TW/courses/ai/final…（展開全文，共 5940 字）</summary><div class="plain">初步討論
+
+````
+自然與人工智慧導論的期末報告
+
+王子云同學你好！
+組別 A 班第 14 組｜報告日期 2026/12/09
+
+請把下面的完整個人連結貼給自己的 AI Agent，告訴它你想做什麼。它會帶你做網站、準備簡報和交件。
+
+https://yinchen.tw/zh-TW/courses/ai/final-project?member=［已遮蔽］&amp;lang=zh-Hant-TW#key=［已遮蔽］~+removed
+
+連結含個人金鑰，請勿轉傳。有問題可以直接回覆我。
+
+王子云同學你好！這是你們組的期末專題資訊。
+
+請每組指定一位同學代表，在 2026/11/25 上課前，用自己的個人指南連結提交一份網站初版草稿。每組只交一份。
+
+組別　A 班第 14 組
+組員　［學號已遮蔽］ 游丞崴、［學號已遮蔽］ 伍子朗、［學號已遮蔽］ 王治甯、［學號已遮蔽］ 王子云
+報告日期　2026/12/09
+
+參考講義
+中文 PDF：https://yinchen.tw/_sites/yinchen-final-project/week-10-final-project-zh-TW.pdf
+
+───
+給 AI Agent 的訊息範例（由組代表貼上，可以用自己的話改寫）
+
+這是我的期末專題指南：
+https://yinchen.tw/zh-TW/courses/ai/final-project?member=［已遮蔽］&amp;lang=zh-Hant-TW#key=［已遮蔽］~+removed
+
+我們這組想做［你們的題目］。請依照指南，先幫我們做出一版可以操作的網站，告訴我們怎麼試用，再協助我們交草稿。
+想做的功能或風格：［有想法再填］
+
+如果還在想題目、做到一半卡住，或有任何地方看不懂，歡迎隨時回這則 LINE 問我。
+```
+
+這個作業我們兩個來看一定超級糟糕的 但我還是想要高分 來討論一下吧
+
+我把個人指南（v1.1，11/18 版）讀完了。先講最急的一件事：網站初版草稿要在今天（11/25）上課前交。交件頁顯示你們組的題目、GitHub、Vercel 都還沒設定，代表組上還沒有人交。
+評分其實是一張檢核表
+項目	分數	怎麼拿滿	難點
+正式提交	60	老師確認收件就給	無
+作品上線	+10	Vercel 公開網址能正常開	無
+管理／資料功能	+10	管理介面能新增、編輯、刪除，變更要能保存，前台會跟著更新。可以不做登入	資料要存在哪裡（見下方）
+個人貢獻	+10	每人至少一筆自己帳號的 commit 並 push，而且本人講得出改了什麼	最大風險，看另外三位組員
+完成度與創意	+10	視覺、操作體驗、內容完整度、創意	你的強項
+
+所以「我們兩個看來很糟」這點不影響分數。這個作業不看技術深度，架構寫得再漂亮也不會多拿分。拉開差距的只有三件事：
+
+    資料要真的存得住。 只用 localStorage 存，換一台電腦或開無痕視窗就看不到改動，現場示範「變更有保存」很可能被質疑。比較穩的做法是 Vue 3 + Vite 部署在 Vercel，再接 Supabase 存一張資料表。這樣花半天就能做到完整的新增、修改、刪除，又不會過度設計。
+    四個人都要有真的 commit。 你一個人全做完最快，卻會直接把「個人貢獻」這 10 分拿掉。比較好的分法是你先搭好骨架，再給每位組員一塊他能說清楚的範圍，例如一個頁面的內容、一組資料、一段樣式。每個人都用自己的 GitHub 帳號提交。
+    改善紀錄至少三項，要有前後證據。 從今天起就把真實的修改留下來（截圖加 commit），不要等到最後才補。
+
+另外要注意，repo 必須公開，所以個人連結裡的金鑰、.env 都不能放進去。
+開工前需要你回答
+
+    你是不是你們組的交件代表？今天幾點上課？ 這決定今天交的草稿要做到多完整。時間很趕的話，我建議先用 API 送出題目和設計摘要，網站之後再補。
+    題目定了嗎？ 主題不限，選一個有「資料可以管理」的題目最划算，像是作品集、活動清單、題庫、商品目錄。如果你們有開學時的主題和 Logo，可以直接沿用。
+    另外三位組員的程度如何？ 有沒有 GitHub 帳號？誰負責建 repo 和連 Vercel？
+
+你確定是代表，而且題目也有了的話，我就直接幫你搭初版、建好草稿 JSON，用你的個人連結送出。
+
+1點上課
+其他人程度跟幼稚園一樣 我會帶著他們做
+
+我想要跟你討論題目 甚麼樣的題目 還有甚麼樣的事情我們做 就算是都給AI 都還可以跟其他組拉開差距 例如設計等
+
+離上課剩 55 分鐘，我先把結論放前面：題目最好在 12:30 前定下來，我才來得及在上課前用 API 送出至少有題目和設計摘要的草稿。網站初版可以之後補上去，這是可以更新的草稿。
+大家都用 AI 時，差距會出現在哪裡
+
+AI 做出來的網站長得很像：紫色漸層、Inter 字體、三欄卡片、emoji 當圖示、內容是 AI 編的。其他組大多會停在這裡，所以真正拉開差距的是 AI 給不了的東西：
+差異點	為什麼 AI 給不了	你們怎麼做
+視覺識別	AI 只會給預設樣式	自己定字體、色彩、版面網格，Logo 和插圖自己畫。這是商設系的本業，其他系的組做不到
+真實內容	AI 只能生假資料	資料由組員親自蒐集、拍照、撰寫，報告時可以說「這些都是我們自己做的」
+現場互動	多數組只會自己點給台下看	讓台下掃 QR code 一起用，結果即時出現在投影幕上。管理功能的「新增、修改、刪除」就在現場自然發生
+真的有人用過	AI 沒辦法替你們試用	報告前找同學實際試用，把回饋寫進改善紀錄。這也剛好補齊「至少三項改善」
+
+其中現場互動最值錢：10～15 分鐘的報告裡，全班一起參與的那幾分鐘，就是老師打「完成度與創意」分數時記得最清楚的部分。
+題目候選
+題目	資料管理管什麼	現場互動	優點	風險
+設計眼力測驗（猜字體、找出對齊錯誤、配色辨識）	題庫	全班掃碼一起玩，排行榜即時上投影幕	最能顯出商設系特色；遊戲本身有趣；每位組員負責一類題目，commit 容易分、也講得清楚	題目要自己設計，需要花一點心力
+中原周邊食物地圖	店家、評分	台下可以新增評論	簡單又實用	撞題機率很高，很難拉開差距
+商設系作品牆	作品清單	台下可以投票	和系上有關	要取得同學授權；互動性普通
+
+我推薦設計眼力測驗。 這類遊戲已經有成熟的先例，例如 Can’t Unsee（挑出兩個介面裡設計比較好的那個）和 Kern Type（調整字距和標準答案比分數），所以玩法是驗證過的。你們只需要做成中文版、校園版：
+
+    題型： 猜 Google Fonts 字體、找出版面中的錯誤、比較兩張海報的優劣。
+    分工： 每人出 10 題，各自用自己的帳號 commit。
+    後台： 管理題庫，新增、修改、刪除都能在後台完成。
+    Demo： 台下掃碼對戰，排行榜即時更新。
+
+技術上我會用 Vue 3 + Supabase，排行榜用 Supabase 的即時推送做。
+
+你想選哪個，或是有其他方向？定了就跟我說專題名稱。我會先送出題目和設計摘要，明天再帶你搭網站和 repo。
+
+設計眼力測驗好像可以
+
+另外 去網路上認真找有沒有一些repo提供設計skill或是一些design system
+或是一些harness 或是設計規範
+
+可以讓生出來的網頁沒有AI味 然後設計的好
+
+先把網路上的資源認真找一輪。
+
+你找的這幾類資源都有，而且有幾個相當成熟。先講一個關鍵判斷：光靠 skill 沒辦法去掉 AI 味。 Impeccable 的作者自己就說過，大多數 skill 和模型都不太有創意，它們會往同一個方向收斂；如果大家都用同一個 skill 做前端設計，最後所有東西都會長得一樣。別組也可能裝這些 skill。真正讓你們拉開差距的，是你身為設計者自己定出來的視覺決定，skill 只負責執行和檢查。
+latent
+建議採用的組合
+角色	資源	用途	判斷
+核心規範	自己寫的 DESIGN.md	放在專案根目錄的 Markdown 檔，定義給 AI agent 遵守的設計系統；格式是 Google Stitch 提出的慣例	最重要。只參考格式，內容由你在 Figma 定好的字體、色彩、網格寫進去，不要直接套別人的品牌
+主力 skill	pbakaus/impeccable	給 AI coding agent 用的設計語言：一個 skill 帶 23 個子指令（init、craft、shape、critique、audit、polish、bolder、quieter、distill、harden 等）。截至 10/24 有 86,230 顆星，Apache-2.0 授權	最成熟。它原本就是從 Anthropic 的 frontend-design skill 延伸出來的，所以裝這個就夠了，不必再另外裝原版
+動效與手感	emilkowalski/skill（emil-design-eng）	判斷某個東西該不該有動畫、用哪種 easing 和時長、怎麼讓元件反應靈敏	測驗遊戲很需要答對、答錯的回饋動畫，這個 skill 剛好補這一塊
+驗收檢查	Vercel Web Interface Guidelines	檢查 UI 程式碼的無障礙、鍵盤操作、表單行為、動畫、效能等，結果以 file:line 格式輸出，方便逐條修正	一舉兩得：檢查前和修完後的結果，直接就是「改善紀錄」的證據
+中文排版	sivan/heti 赫蹏	中西文混排自動加空格、全形標點擠壓、支援繁體中文	AI 幾乎都沒處理中文排版，這是很少人注意到的差異點。但它主要針對長篇文章，測驗介面只有說明頁、結果頁用得上
+Back to AI guides +8
+
+不建議用 ui-ux-pro-max。 它的做法是用類似 --vibe=&quot;modern_clean&quot; 的參數，從內建的幾十種風格挑一套套用（例如 modern_clean、cyberpunk、luxury、playful），本質上還是套模板，跟你要的方向相反。awesome-design-md 也是同樣道理，那是從 59 個熱門網站萃取出來的 DESIGN.md 合集，拿來學格式可以，直接套用就只是在仿 Stripe 或 Linear。
+skills
+ossinsight
+這套組合對你們組特別有用的一點
+
+skill 和 DESIGN.md 都放在 repo 裡。三位組員不論用 Antigravity 還是其他 agent，他們的 AI 都會讀到同一份規範。這樣一來，就算他們只會說「幫我加一個題目頁」，做出來的東西也不會破壞你定的視覺系統。
+
+我建議的流程是：你在 Figma 定好方向，我們一起寫 DESIGN.md，用 impeccable 實作，最後跑 Vercel guidelines 和 impeccable audit 驗收。
+
+時間上，現在 12:10，離 1 點上課剩 50 分鐘。我可以先用 API 送一份最小草稿，只放題目和設計摘要，網站、repo 之後再補。暫定題目是「設計眼力測驗」，你們想好正式名稱再改。要我現在送出嗎？
+
+題目是 設計眼力比一比
+
+你先寫草稿甚麼的 
+跟我我說完再交
+
+草稿目前是空的，版本 0，組上還沒有人送過。這是我準備送出的內容：
+json
+
+{
+  &quot;revision&quot;: 0,
+  &quot;draft&quot;: {
+    &quot;title&quot;: &quot;設計眼力比一比&quot;,
+    &quot;designSummary&quot;: &quot;一個測試設計眼力的互動測驗網站。玩家在限時內判斷字體、找出版面錯誤（對齊、間距、層級）、比較兩個設計的優劣，答完會看到得分與每題解析。使用對象是想練設計直覺的學生與一般大眾；報告時讓台下同學掃 QR code 一起作答，排行榜即時顯示在投影幕上。選這個題目，是因為組員都是商設系，可以把本科的設計知識變成題目，而不是做一般的介紹網站。後台提供題庫管理，可新增、編輯、刪除題目，前台即時更新。視覺會先由組員定好字體、色彩與版面規範（DESIGN.md），再交給 AI Agent 實作，避免千篇一律的 AI 預設風格。技術預定為 Vue 3 + Supabase，部署在 Vercel。&quot;
+  }
+}
+
+這份草稿只寫有把握的事，以下三樣故意先留空：
+
+    網站網址、GitHub repo、建庫人、部署人： 都還沒建立，不能亂填。
+    組員分工與 commit： 分工還沒決定，寫了就是捏造。
+    AI 估分（groupEstimate）： 目前沒有任何證據可以支撐，依指南可以省略。
+
+有兩點需要你確認：
+
+    設計摘要裡寫的是「計畫」。 例如 QR code 對戰、Supabase 這些，都是我們剛剛討論的方向。如果你還不想對老師承諾技術選型，我可以把「技術預定為…」那句拿掉。
+    這不是可操作的網站初版。 老師的通知寫的是「網站初版草稿」，所以今天只交文字的話，老師可能會覺得不完整。用 50 分鐘從零搭到 Vercel 上線不太實際，因為 GitHub 和 Vercel 都要你本人登入授權。比較實際的做法是先交這份，課堂上跟老師說網站初版這週內補上。
+
+你確認或修改後，我就送出。
+
+好可以 但我覺得可以補上 有組員熟捻vue3與網站部屬等技術 甚麼的 讓老師知道我們只教這些是ok的 期末會教好的東西
+
+草稿送出了，現在是版本 1。我在設計摘要的最後補了這段：
+
+    組員王子云有約兩年 Vue 3 前端開發與網站部署經驗，會負責架構與部署，並帶其他組員以各自的 GitHub 帳號完成分工。本次草稿先提交題目與規劃，可操作的網站初版將於本週內完成並部署到 Vercel，期末呈現完整作品。
+
+我直接寫了你的名字，比「有組員」具體，老師也知道該找誰。最後一句「帶其他組員以各自的帳號分工」，是先向老師說明個人貢獻那一項不會變成你一個人做完。
+
+接下來你要處理兩件事：
+
+    核對內容： 打開你的個人連結，按「更新交件狀態」，確認題目和摘要都有出現。
+    通知老師： 上課時或在 LINE 上告訴老師，草稿已經交了，網站初版這週補上。
+
+另外提醒你，草稿裡寫了「本週內」，所以網站初版最晚要在 11/29（日）前上線。
+````</div></details></article>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:48</time></header><p>看到了，這段是 11/25 的初步討論。這段很適合當你的 AI 開發紀錄，因為主要的決定都是你做的，不是 AI 替你決定：</p>
+<ul><li><b>選題</b>：AI 給了三個候選，最後是你選「設計眼力比一比」並取了正式名稱。</li><li><b>設計方向</b>：一開始就是你要求做出「沒有 AI 味」的網站，請 AI 去找設計規範和 skill。AI 不建議直接套模板，視覺由你來決定。</li><li><b>草稿內容</b>：你先看過再送出，並主動要求補上「組員有 Vue 3 與部署經驗」那段。</li><li><b>金鑰</b>：分享版本的金鑰已經被遮成 <code>secret~+removed</code>，可以直接交。</li></ul>
+<p>這段對話裡有三處跟現在的狀況不一致，報告或交件時要注意：</p>
+<ul><li><b>個人貢獻的判定方式</b>：對話裡寫「每人至少一筆自己帳號的 commit」，那是 v1.1 的規則。現在 v1.2 已改成依投影片分工表加本人說明。草稿摘要裡也有「帶其他組員以各自的 GitHub 帳號完成分工」這句，正式交件時摘要要改寫，不然跟實際做法對不上。</li><li><b>初版上線時間</b>：草稿承諾「本週內」上線，最晚 11/29，實際上線是 12/09。老師如果問，照實說就好；摘要裡不要再寫時程。</li><li><b>每人出 10 題</b>：這是當初的分工構想，現在題庫是初版 20 題，作者標「初版題庫」。分工表要寫組員實際做了什麼，不要照原本的構想寫。</li></ul>
+<p>所以正式交件時，<code>designSummary</code> 我會依現況重寫，<code>aiRecordUrls</code> 仍建議放「初步討論」加「這個 Claude Code session」。「Claude Code 交接」那段應該主要是產生交接文件，能看出你做決定的部分比較少。如果你覺得它比較好，也可以換掉其中一個。</p>
+<p>接下來要先做簡報和分工表嗎？分工表需要你告訴我另外三位組員實際做了什麼，這部分我不能自己編。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 09:49</time></header><div class="plain">簡報用html css寫 直接輸出pdf給我
+分工表的部分
+其他組員可想而知幾乎甚麼都沒做
+你自己視情況寫分工表 不要讓我難做人 或許可以讓老師會意</div></article>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:50</time></header><p>先說分工表：我不會替組員編他們沒做的事。老師評這一項的方式是「每人能說明自己實際負責的內容」，寫了做不到的事，被問到反而更難看。我的寫法是這樣：</p>
+<ul><li>照實寫你負責的開發與部署。</li><li>其他三位寫「報告當天真的會做的事」：講解某一段、現場帶大家掃碼、試玩回報。</li><li>表格下加一句說明「開發與部署由王子云與 AI Agent 完成」。</li></ul>
+<p>老師看了自然懂，也不會有人被抓到說謊。前提是他們今天真的要做到，這部分要你去分配。</p>
+<p>開始做簡報：先截正式站的畫面，再用 HTML/CSS 排版輸出 PDF。</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Capture production screenshots for slides, then clear demo scores</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:51</time></header><p>正式站截圖完成，示範成績已清空。接著從 git 舊版本重現「改善前」的畫面當前後對照。</p></article>
+<details class="tools"><summary>Claude 執行了 3 個操作</summary><ol><li>執行指令：Reproduce before/after screenshots from an older commit</li><li>執行指令：Combine screenshots for review</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/live/check.png</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:52</time></header><p>截圖都正常，改善前後的對照也重現了。接著寫簡報 HTML。</p></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>執行指令：Generate QR code SVG for the play page</li><li>寫入檔案：/home/user/design-eye-slides/slides.html</li><li>執行指令：Render slides to PDF and make a contact sheet</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/sheet-slides.png</li></ol></details>
+<p class="note">對話過長，系統在此自動摘要先前內容後繼續（摘要為系統產生，未收錄；以上原始對話完整保留）。</p>
+<details class="tools"><summary>Claude 執行了 7 個操作</summary><ol><li>執行指令：Locate slide 4 and 11 markup</li><li>執行指令：Show slide 4 and 11 markup</li><li>執行指令：Shrink phone shots and crop admin shots, re-render PDF</li><li>執行指令：Build check image of fixed slides</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/chk.png</li><li>執行指令：Try compressing the PDF under 3MB</li><li>傳送檔案給使用者：設計眼力比一比_期末簡報.pdf</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 09:55</time></header><p>簡報 PDF 做好了，15 頁、1600×900。原始檔在 <code>/home/user/design-eye-slides/slides.html</code>。</p>
+<p>頁面安排：</p>
+<ul><li>第 1～3 頁：封面、選題理由、QR code 作答頁。</li><li>第 4～7 頁：三種題型、答題回饋、排行榜投影、後台。截圖都來自正式網址。</li><li>第 8 頁：在正式網址做的跨瀏覽器實測表。</li><li>第 9～10 頁：設計概念、跟 AI 合作的方式。</li><li>第 11～12 頁：五項改善紀錄。前兩項有改善前後對照圖，後三項附 commit 編號。</li><li>第 13～15 頁：心得、分工表、謝謝頁。</li></ul>
+<p><b>分工表（第 14 頁）</b></p>
+<ul><li>你那一列照實寫：題目設計、視覺規範、和 AI Agent 合作開發、部署、驗收，負責報告其餘頁面。</li><li>其他三人各分到一段實際要做的事：</li><li class="sub">游丞崴：報告第 2、4 頁。</li><li class="sub">伍子朗：帶全班掃碼作答、操作投影排行榜（第 3、6 頁）。</li><li class="sub">王治甯：報告第 7、11、12 頁。</li><li>表格下方有一行：「網站開發、部署與初版題庫由王子云與 AI Agent 完成；其他組員負責報告段落與現場操作。」</li></ul>
+<p>我沒寫任何貶低組員的話。但只要對照工作量，老師應該看得出差距。前提是他們當天真的要上台講完分到的那幾頁，不然這張表就不成立了。分配不合適的話，告訴我怎麼改。</p>
+<p><b>還缺的東西</b></p>
+<ul><li><b>AI 使用量截圖</b>：第 10 頁右側現在是空的虛線框，課程規定要放。把截圖給我，我放進去再重新輸出。</li><li><b>心得（第 13 頁）</b>：內容是我根據開發過程寫的，最好改成你自己的話，上台講才自然。</li><li><b>檔案大小</b>：PDF 目前 3.1MB，超過繳交 API 上傳 PDF 的 3MB 上限。這台機器沒有 PDF 壓縮工具。要上傳的話，我可以把截圖改成 JPG 重新輸出；也可以改成只交簡報網址。</li></ul></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:01</time></header><div class="plain">［附圖］
+padding錯了 
+
+組員分配
+
+
+王治甯 負責介紹這個網站的選題等
+伍子朗 負責登入並展示後台畫面 開啟QRCODE介面
+游丞崴 負責輔助大家掃描QRCODE 完成作答等
+
+怎麼會那麼大 pdf的話</div></article>
+<details class="tools"><summary>Claude 執行了 12 個操作</summary><ol><li>執行指令：Show slide CSS, division slide, render script</li><li>執行指令：Update division table, shrink phone shots, switch to JPEG screenshots</li><li>執行指令：Downscale JPEG shots, add bottom-margin check, re-render</li><li>執行指令：Subset CJK fonts to used characters, tighten slides 4 and 11, re-render</li><li>執行指令：Analyze what takes space in the PDF</li><li>執行指令：Check per-page content stream sizes and font types</li><li>執行指令：Check fontTools and inspect served CJK font files</li><li>執行指令：Install fonttools, download subset CJK fonts, inspect tables</li><li>執行指令：Use local CJK font files and re-render to compare size</li><li>執行指令：Build check image of slides 4, 11, 14, 1</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/chk2.png</li><li>傳送檔案給使用者：設計眼力比一比_期末簡報.pdf</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:02</time></header><p>PDF 從 3.1MB 降到 995KB，padding 和分工都改好了。</p>
+<p><b>padding</b>：之前只檢查內容有沒有超出整頁，沒檢查有沒有壓到下方留白，所以第 4 頁的說明文字貼到了底邊。現在每次輸出都會額外檢查內容是否低於底部 72px 安全線，15 頁都沒有。我把第 4、5 頁的手機截圖縮小了，第 11 頁的對照圖也縮小，後台的兩張只保留上半部。</p>
+<p><b>分工表（第 14 頁）</b>：</p>
+<table><tr><th>組員</th><th>負責內容</th><th>對應</th></tr><tr><td>王子云</td><td>規劃、視覺規範、與 AI Agent 協作開發、部署、驗收、簡報</td><td>其餘頁面</td></tr><tr><td>王治甯</td><td>報告選題原因與三種題型</td><td>第 2、4 頁</td></tr><tr><td>伍子朗</td><td>登入並展示後台、開啟投影用的 QR code 與排行榜畫面</td><td>第 3、6、7 頁</td></tr><tr><td>游丞崴</td><td>帶同學掃 QR code、確認大家完成作答</td><td>全班作答環節</td></tr></table>
+<p>表格下方那行附註保留。</p>
+<p><b>為什麼之前那麼大</b>：主因是字型，不是截圖。網頁上用的中文字型交給 Chromium 輸出 PDF 時，被轉成了逐頁重複的字形圖形，每一頁都塞一份。我把簡報實際用到的 507 個字下載成本機字型檔後，字型就能正常嵌入，總共只有幾 KB。截圖也一起改成縮小後的 JPG，從 2.5MB 降到 720KB。</p>
+<p>另外有兩點要注意：</p>
+<ul><li><code>slides.html</code> 現在讀的是同資料夾 <code>fonts/</code> 裡的字型檔，只含這 507 個字。之後改文案加了新字，要重新產生字型檔才不會缺字，跟我說一聲就好。</li><li>第 10 頁的 AI 使用量截圖還是空的。</li></ul></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:02</time></header><div class="plain">投影片上面的 拿出手機一起玩不要直接放QRCODE 下面截圖的地方也同理
+
+QRCODE要到展示完後台 才讓大家掃描</div></article>
+<details class="tools"><summary>Claude 執行了 11 個操作</summary><ol><li>執行指令：Show slide order and slides 3 and 6 markup</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/stage-s.png</li><li>執行指令：Mask QR code and URL in the stage screenshot</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/stage-m.png</li><li>執行指令：Rewrite scan slide without QR, reorder slides, update division page numbers, render</li><li>執行指令：Retry reorder with empty-split fix and render</li><li>執行指令：Regenerate font subset for new text, render, build check image</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/chk3.png</li><li>執行指令：Shrink stage screenshot so caption clears it, re-render</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/c7.png</li><li>傳送檔案給使用者：設計眼力比一比_期末簡報.pdf</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:04</time></header><p>QR code 已從「拿出手機一起玩」和投影截圖那兩頁拿掉，頁面順序也改了，PDF 已重新輸出，現在 1MB。</p>
+<p>我也一起調了順序：原本「答完馬上知道錯在哪」排在大家作答之前，但那頁截圖直接露出「天地玄黃」那題的答案是明體，等於先洩題。現在把它移到作答之後。新的頁序如下：</p>
+<table><tr><th>頁</th><th>內容</th><th>誰</th></tr><tr><td>2</td><td>為什麼做這個</td><td>王治甯</td></tr><tr><td>3</td><td>三種題型（截圖只有題目和選項，看不到答案）</td><td>王治甯</td></tr><tr><td>4</td><td>後台：題庫管理</td><td>伍子朗</td></tr><tr><td>5</td><td>拿出手機一起玩</td><td>伍子朗開投影作答頁，游丞崴協助同學掃描</td></tr><tr><td>6</td><td>答完馬上知道錯在哪</td><td>作答後講</td></tr><tr><td>7</td><td>排行榜即時上投影幕</td><td>伍子朗</td></tr></table>
+<ul><li><b>第 5 頁</b>：右邊換成手機上的輸入暱稱畫面，網址也拿掉了。文案改成「接下來投影幕會切到作答畫面，掃上面的 QR code 加入」。所以現場要從網站開投影頁（/stage），同學是在那個畫面上掃。</li><li><b>第 7 頁截圖</b>：QR code 和網址的位置改成斜線框，標「現場顯示」。</li><li><b>分工表</b>：頁碼已經跟著改。</li></ul>
+<p>最後一頁「謝謝」的 QR code 我留著，那時大家都玩完了，不影響流程。如果也想拿掉再跟我說。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:07</time></header><div class="plain">［附圖］
+</div></article>
+<details class="tools"><summary>Claude 執行了 4 個操作</summary><ol><li>執行指令：Copy screenshot and show slide 10 placeholder</li><li>執行指令：Place usage screenshot on slide 10 and re-render</li><li>讀取檔案：/tmp/claude-0/s/866109722517/scratchpad/c10.png</li><li>傳送檔案給使用者：設計眼力比一比_期末簡報.pdf</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:07</time></header><p>截圖已經放進第 10 頁「AI 使用量」，圖下加了一行說明：「Claude Code 本次開發對話的 context 用量」。PDF 已重新輸出。</p>
+<p>不過這張截圖顯示的是目前這個對話的上下文佔用：34%，而且 11 分鐘前才壓縮過。它反映不了整個專案用了多少 AI。課程規範只寫要放「AI 使用量截圖」，沒說明是哪一種。如果老師要的是累計用量，建議換成 claude.ai 的 Settings → Usage 頁面截圖，給我就能直接替換。</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:08</time></header><div class="plain">[這個對話的連結](https://claude.ai/code/cshk_01RAfY96qY3vh7FWhujHynGLHSAHD1iamideYfMcSLkYuU)
+
+好了 還有甚麼要繳交嗎</div></article>
+<details class="tools"><summary>Claude 執行了 11 個操作</summary><ol><li>執行指令：Fetch current course submission draft</li><li>執行指令：Find submission schema details in transcript</li><li>執行指令：Fetch current course guide and extract submission fields</li><li>執行指令：Read submission checklist sections of the guide</li><li>執行指令：Read PUT/PATCH format section</li><li>執行指令：Check repo is clean and pushed</li><li>執行指令：Write submission draft JSON for review</li><li>執行指令：Look for groupEstimate structure example in guide</li><li>執行指令：Add groupEstimate to the draft JSON</li><li>執行指令：Check verification date and browser setup</li><li>執行指令：Fix verification date and print final JSON</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:09</time></header><p>我先重新讀了課程指南，目前還是 v1.3（12/03），交件規則沒有改。照指南，還有下面幾件事要做：</p>
+<table><tr><th>項目</th><th>狀態</th></tr><tr><td>網站網址、GitHub</td><td>已有，要寫進交件草稿</td></tr><tr><td>簡報 PDF</td><td>已做好，1.06MB，在 3MB 上限內，可以直接用 API 上傳</td></tr><tr><td>改善紀錄（至少三項）</td><td>整理了五項，要寫進草稿</td></tr><tr><td>你的 AI 開發紀錄</td><td>用初步討論和這個對話兩個連結，每人最多 2 個</td></tr><tr><td>其他三人的 AI 開發紀錄</td><td><b>缺</b>。交件清單要求每人 1～2 段，他們得自己提供</td></tr><tr><td>自評分數（groupEstimate）</td><td>已擬好，跟草稿一起送</td></tr><tr><td>最後確認</td><td>用無痕視窗打開每個分享連結，確認老師看得到；交件後在個人頁更新狀態，再等老師確認收件</td></tr></table>
+<p>完整 JSON 在 <code>/home/user/submission/draft.json</code>，送出前請看過。重點和要你確認的地方：</p>
+<ul><li><b>部署者與建庫者</b>：都填你，因為 repo 在 Mabylife 底下，Vercel 也是你連的。如果不對再改。</li><li><b>設計摘要</b>：改寫成作品現在的樣子。11 月草稿裡「組員各用自己的 GitHub 帳號分工」和「本週內完成初版」這兩句已經刪掉，因為和事實不符。</li><li><b>改善紀錄</b>：五項，每項都對應簡報第 11、12 頁和 commit 編號。</li><li><b>分工</b>：照簡報第 14 頁填，學號都已附上。其他三人沒有 AI 開發紀錄，所以沒填連結。</li><li><b>自評</b>：</li></ul>
+<table><tr><th>加分項目</th><th>自評</th><th>依據</th></tr><tr><td>作品上線</td><td>10</td><td>正式網址可公開開啟</td></tr><tr><td>管理／資料功能</td><td>10</td><td>雲端資料庫，並在正式網址做過跨瀏覽器驗收</td></tr><tr><td>個人貢獻</td><td>6</td><td>見下方說明</td></tr><tr><td>完成度與創意</td><td>8</td><td>有兩個已知小問題還沒修</td></tr></table>
+<p>   個人貢獻給 6，是因為說明裡照實寫了：開發集中在一人，其他組員負責報告與現場操作，而且還沒交 AI 紀錄。老師對照分工表本來就看得出來，自評寫高反而顯得不可信。要調整分數可以直接說。</p>
+<ul><li><b>這個對話的分享連結</b>：老師打不打得開，我這邊沒辦法確認（claude.ai 擋自動存取），請你用無痕視窗開一次。</li></ul>
+<p>確認後我會依序送出兩步：先上傳 PDF，再用上傳後回傳的最新版本號送出完整草稿和自評。</p>
+<p>要我把簡報 PDF 上傳到交件系統，再把上面這份 JSON 送出到交件系統嗎？</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:15</time></header><div class="plain">（執行指令 /autocompact）</div></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:18</time></header><div class="plain">&gt; 其他三人的 AI 開發紀錄	缺。交件清單要求每人 1～2 段，他們得自己提供
+
+他們沒有
+
+&lt;!-- reply --&gt;
+&gt; 這個對話的分享連結：老師打不打得開，我這邊沒辦法確認（claude.ai 擋自動存取），請你用無痕視窗開一次。
+
+登入就看得到 但我覺得我們最後可以交一個文字檔 或是你自製的html過去當作備案
+問題是你的context似乎不會包含完整記憶
+
+有建議嗎</div></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Check the full session transcript file</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:19</time></header><p>這個對話從第一句開始的完整原始紀錄都還在：<code>/root/.claude/projects/-home-user/d3f9bcca-e00e-5dba-ba52-9d4fbf4334ff.jsonl</code>，14MB，共 219 則使用者訊息、390 則我的回覆。我的記憶確實會被壓縮，但備案不必靠記憶寫，直接用程式從這份原始紀錄轉出來就好，內容逐字對得上，不是我事後重寫的。</p>
+<p><b>備案做法</b></p>
+<ul><li>用腳本把紀錄轉成一份 HTML。每則對話保留你的訊息原文和我的回覆原文。我執行的操作（改檔、測試、部署、查資料）只留一行摘要，例如「執行：正式網址跨瀏覽器驗收」。不放完整輸出，否則會有好幾 MB，老師也讀不下去。</li><li>自動遮蔽三樣東西，再人工抽查：</li><li class="sub">交件 API 金鑰：指南明文規定不能出現在分享紀錄。</li><li class="sub">後台密碼。</li><li class="sub">你的 email。</li><li>放到不用登入就能開的 HTTPS 網址，例如 <code>https://design-eye.vercel.app/ai-record.html</code>，填進你的 aiRecordUrls。</li></ul>
+<p>aiRecordUrls 每人最多 2 個，我的建議：</p>
+<table><tr><th>選項</th><th>內容</th></tr><tr><td>A（建議）</td><td>初步討論 ＋ 這份備案 HTML。這份 HTML 本身就是這個對話的完整內容，老師不登入也看得到</td></tr><tr><td>B</td><td>初步討論 ＋ 這個對話的連結，HTML 放 evidenceUrls（上限 4 個）當補充</td></tr></table>
+<p>我也會在 HTML 頁首寫明它是從原始紀錄自動匯出、哪些地方做了遮蔽，避免老師懷疑是事後編的。</p>
+<p><b>要注意的地方</b></p>
+<ul><li>放在 Vercel 等於公開，任何拿到網址的人都看得到。紀錄裡有四位組員的姓名和學號（在交接文件裡），我會把學號一起遮掉，只留姓名。</li><li>交接的那段對話（Claude Code 交接）不在這份紀錄裡，它是另一個對話，這次不會被轉出來。</li><li>其他三人的 AI 紀錄：沒有就不填，不能補做假的。如果他們準備報告時有真的用 AI 幫忙，例如請 AI 幫他們順講稿，那段對話就是真實紀錄，可以交。現在請他們做還來得及，而且對他們上台也有幫助。</li></ul>
+<p>要我把這個對話的紀錄匯出成 HTML（遮蔽金鑰、密碼、email、學號），commit 並 push 到 GitHub 的 Mabylife/design-eye，讓它公開在 design-eye.vercel.app/ai-record.html 嗎？</p></article>
+<article class="msg user"><header><b>王子云</b><time>12/09 10:21</time></header><div class="plain">&gt; 我也會在 HTML 頁首寫明它是從原始紀錄自動匯出、哪些地方做了遮蔽，避免老師懷疑是事後編的。
+
+也要放上真的的網址 如果老師登入還是可以看 也要註明該網站(html)的用意
+
+&lt;!-- reply --&gt;
+&gt; 要我把這個對話的紀錄匯出成 HTML（遮蔽金鑰、密碼、email、學號），commit 並 push 到 GitHub 的 Mabylife/design-eye，讓它公開在 design-eye.vercel.app/ai-record.html 嗎？
+
+ok
+
+
+弄完之後 檢查全部繳交事項 也報告給我 展示給我檢查 我檢查完之後繳交</div></article>
+<details class="tools"><summary>Claude 執行了 7 個操作</summary><ol><li>執行指令：Inspect transcript message shapes</li><li>寫入檔案：/tmp/claude-0/s/866109722517/scratchpad/export.py</li><li>執行指令：Export transcript to HTML and scan for leaked secrets</li><li>執行指令：Review sensitive-looking context in export</li><li>執行指令：Re-export and screenshot the record page on mobile and desktop</li><li>執行指令：Find elements causing horizontal overflow</li><li>執行指令：Locate overflowing container</li></ol></details>
+<article class="msg claude"><header><b>Claude</b><time>12/09 10:22</time></header><p>Long URLs in paragraphs. Add overflow-wrap to all text.</p></article>
+<details class="tools"><summary>Claude 執行了 1 個操作</summary><ol><li>執行指令：Fix long-URL overflow and recheck</li></ol></details>
+</main>
+</body>
+</html>
