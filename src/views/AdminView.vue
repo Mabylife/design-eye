@@ -28,7 +28,8 @@ const countOf = (t) => (t === 'all' ? qs.items.length : qs.items.filter((q) => q
 const editing = ref(null) // null 關閉；{} 新增；question 編輯
 const formOpen = computed({ get: () => editing.value !== null, set: (v) => { if (!v) editing.value = null } })
 const saving = ref(false)
-const toDelete = ref(null)
+const toDelete = ref(null) // 要刪的題目；對話框關閉時不清空，避免確認鍵讀到 null
+const deleteOpen = ref(false)
 const toast = ref({ open: false, text: '', error: false })
 
 function notify(text, error = false) {
@@ -51,7 +52,8 @@ async function onSubmit(q) {
 
 async function confirmDelete() {
   const q = toDelete.value
-  toDelete.value = null
+  deleteOpen.value = false
+  if (!q) return
   try {
     await qs.remove(q.id)
     notify('已刪除題目。')
@@ -99,8 +101,8 @@ async function confirmDelete() {
           <td data-label="答案">{{ q.options[q.answer] }}</td>
           <td data-label="出題">{{ q.author }}</td>
           <td class="t-actions">
-            <button class="btn btn-icon btn-text" type="button" :aria-label="`編輯：${q.prompt}`" @click="editing = q"><PhPencilSimple :size="18" /></button>
-            <button class="btn btn-icon btn-text del" type="button" :aria-label="`刪除：${q.prompt}`" @click="toDelete = q"><PhTrash :size="18" /></button>
+            <button class="btn btn-icon btn-text" type="button" :aria-label="`編輯：${q.prompt}（答案 ${q.options[q.answer]}）`" @click="editing = q"><PhPencilSimple :size="18" /></button>
+            <button class="btn btn-icon btn-text del" type="button" :aria-label="`刪除：${q.prompt}（答案 ${q.options[q.answer]}）`" @click="toDelete = q; deleteOpen = true"><PhTrash :size="18" /></button>
           </td>
         </tr>
       </tbody>
@@ -117,7 +119,7 @@ async function confirmDelete() {
       </DialogPortal>
     </DialogRoot>
 
-    <AlertDialogRoot :open="Boolean(toDelete)" @update:open="(v) => { if (!v) toDelete = null }">
+    <AlertDialogRoot v-model:open="deleteOpen">
       <AlertDialogPortal>
         <AlertDialogOverlay class="overlay" />
         <AlertDialogContent class="dialog dialog-sm">
