@@ -6,13 +6,21 @@ import {
   AlertDialogRoot, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction,
   ToastRoot, ToastTitle,
 } from 'reka-ui'
-import { PhPlus, PhPencilSimple, PhTrash, PhCheckCircle, PhWarningCircle } from '@phosphor-icons/vue'
+import { PhPlus, PhPencilSimple, PhTrash, PhCheckCircle, PhWarningCircle, PhEye, PhEyeSlash, PhLockSimple } from '@phosphor-icons/vue'
+import AdminLogin from '../components/AdminLogin.vue'
+import { useAdmin } from '../stores/admin'
+import { useScores } from '../stores/scores'
 import QuestionForm from '../components/QuestionForm.vue'
 import { useQuestions } from '../stores/questions'
 import { typeLabels } from '../data/seed-questions'
 import { isConnected } from '../lib/supabase'
 
 const qs = useQuestions()
+const admin = useAdmin()
+const scores = useScores()
+// 展示後台時答案預設遮住，按「顯示答案」才看得到；每次進入頁面都重新遮住
+const reveal = ref(false)
+const clearOpen = ref(false)
 const route = useRoute()
 const router = useRouter()
 onMounted(() => { qs.load(); qs.subscribe() })
@@ -50,6 +58,16 @@ async function onSubmit(q) {
   }
 }
 
+async function confirmClear() {
+  clearOpen.value = false
+  try {
+    await scores.clear()
+    notify('已清空排行榜。')
+  } catch (e) {
+    notify(`清空失敗：${e.message}`, true)
+  }
+}
+
 async function confirmDelete() {
   const q = toDelete.value
   deleteOpen.value = false
@@ -64,13 +82,17 @@ async function confirmDelete() {
 </script>
 
 <template>
-  <div class="wrap admin">
+  <div v-if="!admin.unlocked" class="wrap"><AdminLogin /></div>
+  <div v-else class="wrap admin">
     <div class="head">
-      <div>
-        <h1>題庫管理</h1>
-        <p class="muted">新增、修改或刪除後，正在作答的人會即時拿到新題庫。</p>
+      <h1>題庫管理</h1>
+      <div class="head-actions">
+        <button class="btn btn-text" type="button" :aria-pressed="reveal" @click="reveal = !reveal">
+          <PhEyeSlash v-if="reveal" :size="18" aria-hidden="true" /><PhEye v-else :size="18" aria-hidden="true" />{{ reveal ? '隱藏答案' : '顯示答案' }}
+        </button>
+        <button class="btn btn-text" type="button" @click="admin.lock()"><PhLockSimple :size="18" aria-hidden="true" />登出</button>
+        <button class="btn btn-primary" type="button" @click="editing = {}"><PhPlus :size="18" aria-hidden="true" />新增題目</button>
       </div>
-      <button class="btn btn-primary" type="button" @click="editing = {}"><PhPlus :size="18" aria-hidden="true" />新增題目</button>
     </div>
 
     <p v-if="!isConnected" class="warn" role="note"><PhWarningCircle :size="18" aria-hidden="true" />尚未連接資料庫，這裡的變更重新整理後就會消失。</p>
@@ -98,11 +120,11 @@ async function confirmDelete() {
         <tr v-for="q in list" :key="q.id">
           <td class="t-prompt">{{ q.prompt }}</td>
           <td data-label="題型">{{ typeLabels[q.type] }}</td>
-          <td data-label="答案">{{ q.options[q.answer] }}</td>
+          <td data-label="答案"><span v-if="reveal">{{ q.options[q.answer] }}</span><span v-else class="masked" aria-label="答案已隱藏" role="img" /></td>
           <td data-label="出題">{{ q.author }}</td>
           <td class="t-actions">
-            <button class="btn btn-icon btn-text" type="button" :aria-label="`編輯：${q.prompt}（答案 ${q.options[q.answer]}）`" @click="editing = q"><PhPencilSimple :size="18" /></button>
-            <button class="btn btn-icon btn-text del" type="button" :aria-label="`刪除：${q.prompt}（答案 ${q.options[q.answer]}）`" @click="toDelete = q; deleteOpen = true"><PhTrash :size="18" /></button>
+            <button class="btn btn-icon btn-text" type="button" :aria-label="`編輯第 ${list.indexOf(q) + 1} 題：${q.prompt}`" @click="editing = q"><PhPencilSimple :size="18" /></button>
+            <button class="btn btn-icon btn-text del" type="button" :aria-label="`刪除第 ${list.indexOf(q) + 1} 題：${q.prompt}`" @click="toDelete = q; deleteOpen = true"><PhTrash :size="18" /></button>
           </td>
         </tr>
       </tbody>
@@ -113,8 +135,8 @@ async function confirmDelete() {
         <DialogOverlay class="overlay" />
         <DialogContent class="dialog" @escape-key-down="(e) => saving && e.preventDefault()">
           <DialogTitle>{{ editing?.id ? '編輯題目' : '新增題目' }}</DialogTitle>
-          <DialogDescription class="muted desc">所有欄位都要填。⌘／Ctrl + Enter 可以直接送出。</DialogDescription>
-          <QuestionForm v-if="editing" :key="editing.id || 'new'" :initial="editing.id ? editing : null" :saving="saving" @submit="onSubmit" @cancel="editing = null" />
+          <DialogDescription class="sr-only">所有欄位都要填。</DialogDescription>
+          <QuestionForm v-if="editing" :key="editing.id || 'new'" v-model:reveal="reveal" :initial="editing.id ? editing : null" :saving="saving" @submit="onSubmit" @cancel="editing = null" />
         </DialogContent>
       </DialogPortal>
     </DialogRoot>
@@ -133,6 +155,26 @@ async function confirmDelete() {
       </AlertDialogPortal>
     </AlertDialogRoot>
 
+    <section class="danger-zone" aria-labelledby="dz-h">
+      <h2 id="dz-h">排行榜</h2>
+      <p class="muted">報告前清掉測試成績。題庫不受影響。</p>
+      <button class="btn btn-danger" type="button" @click="clearOpen = true"><PhTrash :size="18" aria-hidden="true" />清空排行榜</button>
+    </section>
+
+    <AlertDialogRoot v-model:open="clearOpen">
+      <AlertDialogPortal>
+        <AlertDialogOverlay class="overlay" />
+        <AlertDialogContent class="dialog dialog-sm">
+          <AlertDialogTitle>清空排行榜？</AlertDialogTitle>
+          <AlertDialogDescription class="muted">所有成績都會刪除，無法復原。</AlertDialogDescription>
+          <div class="confirm">
+            <AlertDialogCancel class="btn btn-text">取消</AlertDialogCancel>
+            <AlertDialogAction class="btn btn-solid-danger" @click="confirmClear">清空</AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialogPortal>
+    </AlertDialogRoot>
+
     <ToastRoot v-model:open="toast.open" class="toast" :class="{ 'is-error': toast.error }">
       <PhWarningCircle v-if="toast.error" :size="18" aria-hidden="true" /><PhCheckCircle v-else :size="18" aria-hidden="true" />
       <ToastTitle>{{ toast.text }}</ToastTitle>
@@ -142,8 +184,12 @@ async function confirmDelete() {
 
 <style scoped>
 .admin { padding-block: var(--sp-7) var(--sp-8); }
-.head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-5); flex-wrap: wrap; margin-bottom: var(--sp-6); }
-.head h1 { font-size: var(--fs-xl); margin-bottom: var(--sp-2); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-6); }
+.head h1 { font-size: var(--fs-xl); }
+.head-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-inline-end: 0; }
+.masked { display: inline-block; width: 4.5em; height: 0.9em; vertical-align: middle; background: repeating-linear-gradient(-45deg, var(--rule-strong) 0 2px, transparent 2px 6px); }
+.danger-zone { display: grid; gap: var(--sp-3); justify-items: start; margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--ink); }
+.danger-zone h2 { font-size: var(--fs-lg); }
 .warn { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--proof); color: var(--proof); background: var(--proof-tint); font-size: var(--fs-sm); margin-bottom: var(--sp-5); }
 
 .tabs { display: flex; gap: var(--sp-1); border-bottom: 1px solid var(--ink); overflow-x: auto; }

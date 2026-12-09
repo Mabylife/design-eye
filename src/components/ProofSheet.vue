@@ -14,7 +14,8 @@ defineProps({ as: { type: String, default: 'section' } })
 </template>
 
 <style scoped>
-.sheet { position: relative; background: #fbfaf6; box-shadow: var(--lift); padding: var(--sp-5); }
+.sheet { position: relative; background: #fbfaf6; box-shadow: var(--lift); padding: var(--sp-5) var(--sp-4); }
+@media (min-width: 480px) { .sheet { padding: var(--sp-5); } }
 @media (min-width: 768px) { .sheet { padding: var(--sp-7); } }
 .crop { position: absolute; width: 18px; height: 18px; pointer-events: none; }
 .crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }

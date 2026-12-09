@@ -8,15 +8,12 @@
   cursor: pointer; user-select: none;
   transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
-.btn:hover { background: var(--paper-sunk); text-decoration: none; }
+@media (hover: hover) { .btn:hover { background: var(--paper-sunk); text-decoration: none; } .btn-primary:hover { background: #000; } .btn-danger:hover { background: var(--proof); color: var(--paper); } .btn-solid-danger:hover { background: #a82812; } }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--ink); color: var(--paper); }
-.btn-primary:hover { background: #000; }
 .btn-danger { border-color: var(--proof); color: var(--proof); }
-.btn-danger:hover { background: var(--proof); color: var(--paper); }
 .btn-solid-danger { background: var(--proof); border-color: var(--proof); color: var(--paper); }
-.btn-solid-danger:hover { background: #a82812; }
 .btn-lg { min-height: 56px; padding: 0 var(--sp-6); font-size: var(--fs-base); }
 .btn-icon { width: 44px; padding: 0; }
 .btn-text { border-color: transparent; padding: 0 var(--sp-3); }

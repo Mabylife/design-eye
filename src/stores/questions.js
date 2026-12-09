@@ -2,6 +2,12 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { supabase, isConnected } from '../lib/supabase'
 import { seedQuestions } from '../data/seed-questions'
+import { useAdmin } from './admin'
+
+// 密碼錯誤時給看得懂的訊息
+function friendly(e) {
+  return e.code === '28P01' || /密碼錯誤/.test(e.message) ? '密碼錯誤或已變更，請重新輸入密碼。' : e.message
+}
 
 export const useQuestions = defineStore('questions', () => {
   const items = ref([])
@@ -39,10 +45,8 @@ export const useQuestions = defineStore('questions', () => {
       else items.value.push({ ...row, id: crypto.randomUUID() })
       return
     }
-    const res = q.id
-      ? await supabase.from('questions').update({ ...row, updated_at: new Date().toISOString() }).eq('id', q.id)
-      : await supabase.from('questions').insert(row)
-    if (res.error) throw new Error(res.error.message)
+    const { error: e } = await supabase.rpc('admin_save_question', { pw: useAdmin().password, q: { ...row, id: q.id || null } })
+    if (e) throw new Error(friendly(e))
     await load()
   }
 
@@ -51,8 +55,8 @@ export const useQuestions = defineStore('questions', () => {
       items.value = items.value.filter((x) => x.id !== id)
       return
     }
-    const { error: e } = await supabase.from('questions').delete().eq('id', id)
-    if (e) throw new Error(e.message)
+    const { error: e } = await supabase.rpc('admin_delete_question', { pw: useAdmin().password, qid: id })
+    if (e) throw new Error(friendly(e))
     await load()
   }
 

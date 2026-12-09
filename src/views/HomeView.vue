@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { PhArrowRight, PhProjectorScreen } from '@phosphor-icons/vue'
+import { PhProjectorScreen } from '@phosphor-icons/vue'
 import ProofSheet from '../components/ProofSheet.vue'
 import { useQuestions } from '../stores/questions'
 import { typeLabels } from '../data/seed-questions'
@@ -22,7 +22,7 @@ const rows = [
       <h1 id="h">設計眼力<br />比一比</h1>
       <p class="lead heti">每題 20 秒。認字體、抓版面錯誤、從兩張設計裡挑出好的那張。答完會看到每一題的解析，分數會上排行榜。</p>
       <div class="actions">
-        <RouterLink to="/play" class="btn btn-primary btn-lg">開始作答 <PhArrowRight :size="20" aria-hidden="true" /></RouterLink>
+        <RouterLink to="/play" class="btn btn-primary btn-lg">開始作答</RouterLink>
         <RouterLink to="/stage" class="btn btn-lg btn-text"><PhProjectorScreen :size="20" aria-hidden="true" /> 投影排行榜</RouterLink>
       </div>
     </section>
@@ -34,7 +34,7 @@ const rows = [
         <path class="mark" d="M314 106l46-48" />
         <text x="352" y="46" class="note">間距？</text>
       </svg>
-      <figcaption class="data">PROOF 01 ・ 永字八法</figcaption>
+      <figcaption>永字八法</figcaption>
     </ProofSheet>
 
     <section class="types" aria-labelledby="types-h">
@@ -66,11 +66,11 @@ h1 { font-size: clamp(3rem, 1.8rem + 6vw, 6rem); line-height: 1.05; letter-spaci
 .glyph { font-family: var(--font-display); font-weight: 900; font-size: 230px; fill: var(--ink); }
 .mark { fill: none; stroke: var(--proof); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 900ms var(--ease-out) 300ms forwards; }
 .note { font-family: var(--font-body); font-size: 22px; fill: var(--proof); text-anchor: end; font-weight: 700; }
-figcaption { margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--ink-soft); letter-spacing: 0.08em; }
+figcaption { margin-top: var(--sp-4); font-size: var(--fs-xs); color: var(--ink-soft); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mark { animation: none; stroke-dashoffset: 0; } }
 
-.types h2 { font-size: var(--fs-lg); margin-bottom: var(--sp-5); }
+.types h2 { font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--sp-5); }
 dl { margin: 0; border-top: 1px solid var(--ink); }
 .row { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-5); padding-block: var(--sp-5); border-bottom: 1px solid var(--rule); }
 @media (min-width: 768px) { .row { grid-template-columns: 12rem 1fr auto; align-items: baseline; } }

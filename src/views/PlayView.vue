@@ -2,7 +2,8 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useIntervalFn, useEventListener, useLocalStorage } from '@vueuse/core'
-import { PhCheck, PhX, PhArrowRight, PhArrowCounterClockwise, PhClock } from '@phosphor-icons/vue'
+import { PhCheck, PhX, PhArrowCounterClockwise, PhClock } from '@phosphor-icons/vue'
+import { focusMode } from '../lib/ui'
 import ProofSheet from '../components/ProofSheet.vue'
 import QuestionMedia from '../components/QuestionMedia.vue'
 import { useQuestions } from '../stores/questions'
@@ -30,6 +31,7 @@ const timeLeft = ref(SECONDS)
 const submitState = ref('idle') // idle | saving | saved | error
 const sheetKey = ref(0)
 const nextBtn = ref(null)
+const feedbackEl = ref(null)
 
 const current = computed(() => deck.value[index.value])
 const total = computed(() => answers.value.reduce((s, a) => s + a.points, 0))
@@ -66,7 +68,14 @@ function start() {
   beginQuestion()
 }
 
+const quizTop = ref(null)
+
 function beginQuestion() {
+  // 換題時回到題目頂端（上一題作答後可能捲到解析）
+  nextTick(() => {
+    const top = quizTop.value?.getBoundingClientRect().top
+    if (top !== undefined && top < 0) quizTop.value.scrollIntoView({ block: 'start' })
+  })
   picked.value = null
   locked.value = false
   timeLeft.value = SECONDS
@@ -82,7 +91,12 @@ function choose(i) {
   const correct = i === current.value.answer
   const points = correct ? 100 + Math.round(timeLeft.value) * 5 : 0
   answers.value.push({ picked: i, correct, timeLeft: timeLeft.value, points })
-  nextTick(() => nextBtn.value?.focus())
+  nextTick(() => {
+    // 手機上解析在畫面下方，作答後捲到看得見；focus 不捲動，避免畫面跳兩次
+    nextBtn.value?.focus({ preventScroll: true })
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    feedbackEl.value?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  })
 }
 
 async function next() {
@@ -110,15 +124,18 @@ useEventListener('keydown', (e) => {
   }
 })
 
-watch(phase, (p) => { if (p !== 'quiz') timer.pause() })
-onUnmounted(() => timer.pause())
+watch(phase, (p) => {
+  if (p !== 'quiz') timer.pause()
+  focusMode.value = p === 'quiz'
+})
+onUnmounted(() => { timer.pause(); focusMode.value = false })
 
 const verdict = computed(() => {
   const r = correctCount.value / Math.max(1, deck.value.length)
-  if (r === 1) return '全對。校對室歡迎你。'
-  if (r >= 0.7) return '眼力很好，少數幾題再看一次解析。'
-  if (r >= 0.4) return '有感覺，但細節還會漏看。'
-  return '先從解析開始，下一輪會更準。'
+  if (r === 1) return '全部答對。'
+  if (r >= 0.7) return '答對大部分，看一下答錯那幾題的解析。'
+  if (r >= 0.4) return '答對一半左右，細節還會漏看。'
+  return '先看完下面的解析，再玩一次。'
 })
 </script>
 
@@ -139,14 +156,14 @@ const verdict = computed(() => {
           <p id="nick-msg" :class="nameError ? 'field-error' : 'field-hint'" aria-live="polite">{{ nameError || '最多 16 個字，會顯示在排行榜上。' }}</p>
         </div>
         <button class="btn btn-primary btn-lg" type="submit" :disabled="qs.loading || !qs.items.length">
-          {{ qs.loading ? '題目載入中…' : '開始' }} <PhArrowRight v-if="!qs.loading" :size="20" aria-hidden="true" />
+          {{ qs.loading ? '題目載入中…' : '開始作答' }}
         </button>
         <p v-if="!qs.loading && !qs.items.length" class="field-error">題庫目前是空的，請先到題庫管理新增題目。</p>
       </form>
     </section>
 
     <!-- 2. 作答 -->
-    <section v-else-if="phase === 'quiz' && current" class="quiz" aria-labelledby="q-prompt">
+    <section v-else-if="phase === 'quiz' && current" ref="quizTop" class="quiz" aria-labelledby="q-prompt">
       <div class="status">
         <p class="data progress"><span class="sr-only">第</span>{{ String(index + 1).padStart(2, '0') }}<span aria-hidden="true"> / </span><span class="sr-only">題，共</span>{{ String(deck.length).padStart(2, '0') }}<span class="sr-only">題</span></p>
         <p class="type">{{ typeLabels[current.type] }}</p>
@@ -174,9 +191,8 @@ const verdict = computed(() => {
             </button>
           </li>
         </ol>
-        <p v-else-if="!locked" class="hint muted">點選較好的那一張，或按鍵盤 A、B。</p>
 
-        <div v-if="locked" class="feedback" role="status" aria-live="polite">
+        <div v-if="locked" ref="feedbackEl" class="feedback" role="status" aria-live="polite">
           <p class="stamp" :class="answers.at(-1).correct ? 'is-ok' : picked === null ? 'is-late' : 'is-no'">
             <template v-if="answers.at(-1).correct"><PhCheck :size="22" weight="bold" aria-hidden="true" />正確 +{{ answers.at(-1).points }}</template>
             <template v-else-if="picked === null"><PhClock :size="22" weight="bold" aria-hidden="true" />時間到</template>
@@ -184,7 +200,7 @@ const verdict = computed(() => {
           </p>
           <p class="explain heti">{{ current.explanation }}</p>
           <button ref="nextBtn" class="btn btn-primary" type="button" @click="next">
-            {{ isLast ? '看結果' : '下一題' }} <PhArrowRight :size="18" aria-hidden="true" />
+            {{ isLast ? '看結果' : '下一題' }}
           </button>
         </div>
       </ProofSheet>
@@ -244,7 +260,7 @@ const verdict = computed(() => {
 .name-form { display: grid; gap: var(--sp-5); justify-items: start; }
 .name-form .field { width: 100%; }
 
-.quiz { max-width: 880px; margin-inline: auto; }
+.quiz { max-width: 880px; margin-inline: auto; scroll-margin-top: var(--sp-3); }
 .status { display: flex; align-items: baseline; gap: var(--sp-4); }
 .progress { font-size: var(--fs-sm); }
 .type { font-weight: 700; font-size: var(--fs-sm); }
@@ -256,7 +272,7 @@ const verdict = computed(() => {
 
 .sheet-in { animation: sheet var(--dur-ui) var(--ease-out); display: grid; gap: var(--sp-5); }
 @keyframes sheet { from { opacity: 0; translate: 0 8px; } }
-.prompt { font-size: var(--fs-md); font-weight: 700; }
+.prompt { font-size: var(--fs-md); font-weight: 700; text-wrap: pretty; }
 
 .options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .options { grid-template-columns: 1fr 1fr; } }
@@ -266,7 +282,7 @@ const verdict = computed(() => {
   background: var(--paper); border: 1px solid var(--rule-strong); border-radius: var(--radius);
   transition: border-color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
-.option:not(:disabled):hover { border-color: var(--ink); background: var(--paper-sunk); }
+@media (hover: hover) { .option:not(:disabled):hover { border-color: var(--ink); background: var(--paper-sunk); } }
 .option:not(:disabled):active { transform: scale(0.98); }
 .option:disabled { cursor: default; color: var(--ink-soft); }
 .option .key { width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid currentColor; font-size: var(--fs-xs); flex-shrink: 0; }
@@ -278,7 +294,7 @@ const verdict = computed(() => {
 @keyframes strike { from { transform: scaleX(0); } }
 .hint { font-size: var(--fs-sm); }
 
-.feedback { display: grid; gap: var(--sp-4); justify-items: start; padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
+.feedback { scroll-margin-bottom: var(--sp-5); display: grid; gap: var(--sp-4); justify-items: start; padding-top: var(--sp-5); border-top: 1px solid var(--rule); }
 .stamp { display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); border: 2px solid currentColor; font-weight: 700; font-size: var(--fs-md); letter-spacing: 0.08em; transform-origin: center; animation: stamp var(--dur-feedback) var(--ease-out); }
 .stamp.is-ok { color: var(--ok); rotate: -2deg; }
 .stamp.is-no, .stamp.is-late { color: var(--proof); rotate: 1.5deg; }
@@ -302,4 +318,12 @@ const verdict = computed(() => {
 .mark.is-no { color: var(--proof); }
 .ri-prompt { font-weight: 700; }
 .ri-answer s { text-decoration-color: var(--proof); text-decoration-thickness: 2px; }
+/* 手機：題目、圖與全部選項盡量留在第一屏 */
+@media (max-width: 599px) {
+  .play { padding-block: var(--sp-4) var(--sp-7); }
+  .timebar { margin-block: var(--sp-2) var(--sp-4); }
+  .sheet-in { gap: var(--sp-4); }
+  .options { gap: 6px; }
+  .option { min-height: 48px; padding-block: var(--sp-1); }
+}
 </style>

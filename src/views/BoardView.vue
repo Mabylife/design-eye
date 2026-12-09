@@ -29,7 +29,7 @@ const timeFmt = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-d
       <div class="list-head">
         <h1 v-if="!stage" id="board-h">排行榜</h1>
         <h2 v-else id="board-h">即時排行</h2>
-        <p class="live data" aria-hidden="true"><span class="dot" />LIVE</p>
+        <p v-if="scores.live" class="live data"><span class="dot" aria-hidden="true" />即時更新中</p>
       </div>
 
       <ol v-if="rows.length" class="rows" role="list" aria-live="polite">
@@ -43,7 +43,7 @@ const timeFmt = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-d
       <div v-else class="empty">
         <p>還沒有人作答。</p>
         <p class="muted">{{ isConnected ? '第一個完成的人會出現在這裡。' : '尚未連接資料庫，排行榜只會顯示這個分頁裡的成績。' }}</p>
-        <RouterLink v-if="!stage" to="/play" class="btn btn-primary">當第一個</RouterLink>
+        <RouterLink v-if="!stage" to="/play" class="btn btn-primary">開始作答</RouterLink>
       </div>
     </section>
   </div>
@@ -63,7 +63,7 @@ const timeFmt = new Intl.DateTimeFormat('zh-TW', { hour: '2-digit', minute: '2-d
 .list-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--ink); }
 .list-head h1 { font-size: var(--fs-xl); }
 .list-head h2 { font-size: var(--fs-lg); }
-.live { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); letter-spacing: 0.12em; color: var(--proof); }
+.live { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); color: var(--ink-soft); font-family: var(--font-body); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--proof); animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: 0.3; } }
 

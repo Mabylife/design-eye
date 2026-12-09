@@ -1,9 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { supabase, isConnected } from '../lib/supabase'
+import { useAdmin } from './admin'
 
 export const useScores = defineStore('scores', () => {
   const top = ref([])
+  const live = ref(false) // Realtime 真的連上才是 true
   let channel = null
 
   async function load() {
@@ -17,7 +19,7 @@ export const useScores = defineStore('scores', () => {
     channel = supabase
       .channel('scores')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'scores' }, load)
-      .subscribe()
+      .subscribe((status) => { live.value = status === 'SUBSCRIBED' })
   }
 
   async function submit(entry) {
@@ -30,5 +32,12 @@ export const useScores = defineStore('scores', () => {
     if (error) throw new Error(error.message)
   }
 
-  return { top, load, subscribe, submit }
+  async function clear() {
+    if (!isConnected) { top.value = []; return }
+    const { error } = await supabase.rpc('admin_clear_scores', { pw: useAdmin().password })
+    if (error) throw new Error(/密碼錯誤/.test(error.message) ? '密碼錯誤或已變更，請重新輸入密碼。' : error.message)
+    top.value = []
+  }
+
+  return { top, live, load, subscribe, submit, clear }
 })

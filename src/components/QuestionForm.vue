@@ -4,11 +4,13 @@ import {
   SelectRoot, SelectTrigger, SelectValue, SelectIcon, SelectPortal, SelectContent, SelectViewport, SelectItem, SelectItemText, SelectItemIndicator,
   RadioGroupRoot, RadioGroupItem, RadioGroupIndicator,
 } from 'reka-ui'
-import { PhCaretDown, PhCheck } from '@phosphor-icons/vue'
+import { PhCaretDown, PhCheck, PhEye, PhEyeSlash } from '@phosphor-icons/vue'
 import { typeLabels } from '../data/seed-questions'
 
 const props = defineProps({ initial: { type: Object, default: null }, saving: Boolean })
 const emit = defineEmits(['submit', 'cancel'])
+// 投影展示時答案預設遮住：正解的圓點、字體名稱、解析都要按「顯示答案」或點進欄位才看得到
+const reveal = defineModel('reveal', { type: Boolean, default: false })
 
 const presets = {
   font: { options: ['', '', '', ''], prompt: '這段字樣用的是哪一套字體？' },
@@ -65,7 +67,7 @@ function onKey(e) {
 </script>
 
 <template>
-  <form ref="formEl" class="qform" novalidate @submit.prevent="onSubmit" @keydown="onKey">
+  <form ref="formEl" class="qform" :class="{ 'hide-answer': !reveal && initial }" novalidate @submit.prevent="onSubmit" @keydown="onKey">
     <div class="two">
       <div class="field">
         <span id="type-label" class="field-label">題型</span>
@@ -104,7 +106,7 @@ function onKey(e) {
       <div class="two">
         <div class="field">
           <label for="f-family">題目字體（Google Fonts 名稱）</label>
-          <input id="f-family" v-model="form.media.font_family" class="input" name="font_family" spellcheck="false" placeholder="例如：EB Garamond…" :aria-invalid="Boolean(errors.font_family)" />
+          <input id="f-family" v-model="form.media.font_family" class="input secret" name="font_family" spellcheck="false" placeholder="例如：EB Garamond…" :aria-invalid="Boolean(errors.font_family)" />
           <p v-if="errors.font_family" class="field-error">{{ errors.font_family }}</p>
         </div>
         <div class="field">
@@ -130,7 +132,12 @@ function onKey(e) {
     </div>
 
     <fieldset class="field">
-      <legend class="field-label">選項與正確答案</legend>
+      <div class="legend-row">
+        <legend class="field-label">選項與正確答案</legend>
+        <button v-if="initial" type="button" class="btn btn-text btn-sm" :aria-pressed="reveal" @click="reveal = !reveal">
+          <PhEyeSlash v-if="reveal" :size="16" aria-hidden="true" /><PhEye v-else :size="16" aria-hidden="true" />{{ reveal ? '隱藏答案' : '顯示答案' }}
+        </button>
+      </div>
       <p class="field-hint">點左邊的圓圈標記正確答案。</p>
       <RadioGroupRoot v-model="form.answer" class="opts" aria-label="正確答案">
         <div v-for="(o, i) in form.options" :key="i" class="opt">
@@ -144,7 +151,7 @@ function onKey(e) {
 
     <div class="field">
       <label for="f-explain">解析</label>
-      <textarea id="f-explain" v-model="form.explanation" class="textarea" name="explanation" placeholder="說明為什麼這是正確答案…" :aria-invalid="Boolean(errors.explanation)" />
+      <textarea id="f-explain" v-model="form.explanation" class="textarea secret" name="explanation" placeholder="說明為什麼這是正確答案…" :aria-invalid="Boolean(errors.explanation)" />
       <p v-if="errors.explanation" class="field-error">{{ errors.explanation }}</p>
     </div>
 
@@ -169,6 +176,11 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .radio[data-state="checked"] { border-color: var(--ok); }
 .radio-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); }
 .preview { width: 160px; height: auto; outline: 1px solid var(--rule); background: var(--paper-sunk); }
+.legend-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.btn-sm { min-height: 36px; font-size: var(--fs-xs); }
+.hide-answer .radio-dot { visibility: hidden; }
+.hide-answer .radio[data-state="checked"] { border-color: var(--ink); }
+.hide-answer .secret:not(:focus) { color: transparent; text-shadow: 0 0 10px rgb(23 21 15 / 0.55); }
 .buttons { display: flex; justify-content: flex-end; gap: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--rule); }
 .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
 @keyframes spin { to { rotate: 360deg; } }

@@ -64,10 +64,11 @@ function state(i) {
 .specimen-text { line-height: 1.1; text-align: center; white-space: nowrap; animation: fade var(--dur-ui) var(--ease-out); }
 .single img, .pick img { width: 100%; height: auto; background: var(--paper-sunk); outline: 1px solid var(--rule); }
 .single { margin: 0; }
-.pair { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+.pair { display: grid; gap: var(--sp-3); grid-template-columns: 1fr; justify-items: center; }
+.pick img, .single img { aspect-ratio: 4 / 3; object-fit: contain; }
 @media (min-width: 640px) { .pair { grid-template-columns: 1fr 1fr; } }
-.pick { position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); transition: transform var(--dur-press) var(--ease-out); }
-.pick:not(:disabled):hover img { outline: 2px solid var(--ink); }
+.pick { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); transition: transform var(--dur-press) var(--ease-out); }
+@media (hover: hover) { .pick:not(:disabled):hover img { outline: 2px solid var(--ink); } }
 .pick:not(:disabled):active { transform: scale(0.985); }
 .pick:disabled { cursor: default; }
 .pick.right img { outline: 3px solid var(--ok); }
@@ -75,5 +76,11 @@ function state(i) {
 .tag { position: absolute; top: var(--sp-3); left: var(--sp-3); min-width: 32px; height: 32px; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: var(--fs-sm); }
 .pick.right .tag { background: var(--ok); }
 .pick.wrong .tag { background: var(--proof); }
+/* 手機直式：兩張圖依螢幕高度縮小，A、B 與題目同時留在第一屏，不用捲動比較 */
+@media (max-width: 639px) {
+  .pick { width: min(100%, calc((100dvh - 250px) / 2 * 4 / 3)); }
+  .single img { width: min(100%, max(200px, calc((100dvh - 440px) * 4 / 3))); margin-inline: auto; }
+  .specimen { min-height: 132px; padding-block: var(--sp-4); }
+}
 @keyframes fade { from { opacity: 0; } }
 </style>
