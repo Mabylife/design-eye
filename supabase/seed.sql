@@ -1,0 +1,22 @@
+-- 初版題庫 20 題。在 schema.sql 之後執行一次。
+insert into public.questions (type, prompt, options, answer, explanation, media, author) values
+  ('font', '這段字樣是哪一套經典字體？', '["Garamond","Helvetica","Futura","Courier"]'::jsonb, 0, 'Garamond 是 16 世紀法國的襯線體，筆畫粗細對比溫和、襯線帶弧度，整體柔和好讀。Helvetica 與 Futura 都沒有襯線，Courier 每個字母一樣寬。畫面使用的是復刻版 EB Garamond。', '{"font_family":"EB Garamond","specimen":"Hamburgefonstiv"}'::jsonb, '初版題庫'),
+  ('font', '這段字樣是哪一套經典字體？', '["Garamond","Bodoni","Helvetica","Courier"]'::jsonb, 1, 'Bodoni 的特徵是極粗的直筆配上髮絲般的細橫筆，襯線平直沒有弧度，常見於時尚雜誌標題。Garamond 雖然也有襯線，但粗細對比小得多。畫面使用的是復刻版 Bodoni Moda。', '{"font_family":"Bodoni Moda","specimen":"Hamburgefonstiv"}'::jsonb, '初版題庫'),
+  ('font', '這段字樣是哪一套經典字體？', '["Times New Roman","Helvetica","Courier","Bodoni"]'::jsonb, 2, 'Courier 是打字機字體，每個字母佔一樣的寬度，所以 i 和 m 一樣寬，襯線是粗方塊狀。看到字母間距忽大忽小，多半就是等寬字。畫面使用的是復刻版 Courier Prime。', '{"font_family":"Courier Prime","specimen":"Hamburgefonstiv"}'::jsonb, '初版題庫'),
+  ('font', '這段字樣是哪一套經典字體？', '["Futura","Helvetica","Comic Sans","Baskerville"]'::jsonb, 3, 'Baskerville 是 18 世紀英國的襯線體，粗細對比介於 Garamond 和 Bodoni 之間，字形端正、偏寬。其他三個選項都沒有襯線。畫面使用的是復刻版 Libre Baskerville。', '{"font_family":"Libre Baskerville","specimen":"Hamburgefonstiv"}'::jsonb, '初版題庫'),
+  ('font', '這段中文屬於哪一類字體？', '["黑體","明體","楷體","圓體"]'::jsonb, 1, '明體（又稱宋體）橫細直粗，橫筆收尾有三角形的「字腳」，是書籍內文最常用的字體。黑體筆畫粗細一致、沒有字腳。畫面使用的是思源宋體。', '{"font_family":"Noto Serif TC","specimen":"天地玄黃"}'::jsonb, '初版題庫'),
+  ('font', '這段中文屬於哪一類字體？', '["黑體","明體","楷體","圓體"]'::jsonb, 2, '楷體保留毛筆書寫的筆勢，起筆、轉折和收筆都有輕重變化，常用在教科書和需要手寫感的地方。畫面使用的是霞鶩文楷。', '{"font_family":"LXGW WenKai TC","specimen":"天地玄黃"}'::jsonb, '初版題庫'),
+  ('font', '這段中文屬於哪一類字體？', '["黑體","明體","楷體","圓體"]'::jsonb, 3, '圓體是黑體的變形，筆畫粗細一致，但筆畫末端和轉角都是圓的，給人親切、可愛的感覺，常見於童書與生活用品包裝。畫面使用的是 jf open 粉圓。', '{"font_family":"Huninn","specimen":"天地玄黃"}'::jsonb, '初版題庫'),
+  ('layout', '這個版面最主要的問題是？', '["對齊","間距","層級","沒有錯誤"]'::jsonb, 0, '內文區塊的左緣比標題往右偏了一點，沒有落在同一條垂直線上。差距小到不像刻意縮排，看起來就像失誤。元素要對齊到同一條線，不要讓它們「漂浮」。', '{"image":"/questions/layout-align.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這個版面最主要的問題是？', '["對齊","間距","層級","沒有錯誤"]'::jsonb, 2, '每段的標題和內文同樣大小、同樣顏色，讀者分不出哪一行是標題，視線沒有起點。用字級、字重或顏色拉開差距，才能建立閱讀順序。', '{"image":"/questions/layout-hierarchy.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這張海報最主要的問題是？', '["字體用太多種","對齊","間距","沒有錯誤"]'::jsonb, 0, '一張海報用了宋體、手寫斜體、打字機字、楷體和粗黑體，每一行都在搶注意力，看起來雜亂。一般建議一份設計用一到兩套字體，靠字重和大小做變化。', '{"image":"/questions/layout-too-many-fonts.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這個版面最主要的問題是？', '["文字被拉長變形","對齊","層級","沒有錯誤"]'::jsonb, 0, '標題被水平拉寬，橫筆變粗、直筆變細，字形比例全毀了。要更醒目應該換更粗的字重或放大字級；在設計軟體裡縮放時按住 Shift 保持比例。', '{"image":"/questions/layout-stretched.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這段內文最主要的問題是？', '["最後一行只剩一個字","對齊","字體用太多種","沒有錯誤"]'::jsonb, 0, '段落最後一行只剩「解。」一個字，形成孤字，讀起來斷裂、版面也像缺了一角。可以微調欄寬、字距，或改寫句子讓最後一行至少有幾個字。', '{"image":"/questions/layout-orphan.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這張公告最主要的問題是？', '["文字與背景對比不足","間距","對齊","沒有錯誤"]'::jsonb, 0, '淺灰字放在米白底上，對比太低，在投影或陽光下幾乎看不見。內文和背景的對比度至少要 4.5:1，重要資訊更不能用淡色。', '{"image":"/questions/layout-low-contrast.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這個版面最主要的問題是？', '["對齊","間距","層級","沒有錯誤"]'::jsonb, 1, '圖說和上下兩張圖的距離差不多，讀者分不出「圖一」是在說上面還是下面那張。相關的東西要靠近、不相關的要拉開，這就是「親密性」原則。', '{"image":"/questions/layout-proximity.svg"}'::jsonb, '初版題庫'),
+  ('layout', '這個版面最主要的問題是？', '["對齊","間距","層級","沒有錯誤"]'::jsonb, 3, '這張沒有明顯錯誤：所有元素對齊同一條左邊線，標題、副標、內文大小層次分明，段落之間的距離一致，紅色只用在一個小裝飾上。不是每一張都有錯，看不出問題時要敢選「沒有錯誤」。', '{"image":"/questions/layout-good.svg"}'::jsonb, '初版題庫'),
+  ('compare', '哪一張名片的設計比較好？', '["A","B"]'::jsonb, 1, 'B 留出足夠的邊界，資訊靠左對齊並分成名字與聯絡方式兩組。A 全部置中、貼著上緣，資訊量相同卻顯得擁擠。', '{"image_a":"/questions/compare-card-a.svg","image_b":"/questions/compare-card-b.svg"}'::jsonb, '初版題庫'),
+  ('compare', '哪一段內文比較好讀？', '["A","B"]'::jsonb, 0, 'A 的行距約為字高的兩倍，眼睛換行時不容易跳錯行。B 的行距太小，行與行幾乎黏在一起。', '{"image_a":"/questions/compare-leading-b.svg","image_b":"/questions/compare-leading-a.svg"}'::jsonb, '初版題庫'),
+  ('compare', '哪一段長文的對齊方式比較好讀？', '["A","B"]'::jsonb, 0, 'A 靠左對齊，每一行都從同一個位置開始，眼睛換行時很好找。B 整段置中，每行起點都不一樣，讀長文很累。置中只適合標題或兩三行的短句。', '{"image_a":"/questions/compare-align-a.svg","image_b":"/questions/compare-align-b.svg"}'::jsonb, '初版題庫'),
+  ('compare', '哪一個對話框的按鈕設計比較好？', '["A","B"]'::jsonb, 0, 'A 只把真正要執行的「刪除」做成實心紅色，「取消」用外框，主次一眼就分得出來。B 兩個按鈕長得一樣，使用者得停下來讀字，還容易按錯。', '{"image_a":"/questions/compare-buttons-a.svg","image_b":"/questions/compare-buttons-b.svg"}'::jsonb, '初版題庫'),
+  ('compare', '哪一組圖片排列比較整齊？', '["A","B"]'::jsonb, 1, 'B 的圖片之間距離完全一致，左右邊緣也對齊。A 每一格的間距都不一樣，兩排的右邊緣也沒對齊，看起來像隨手拖拉。網格排列時，間距要統一。', '{"image_a":"/questions/compare-grid-a.svg","image_b":"/questions/compare-grid-b.svg"}'::jsonb, '初版題庫');

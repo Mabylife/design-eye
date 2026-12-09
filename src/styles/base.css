@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgb(200 50 26 / 0.15);
+  text-rendering: optimizeLegibility;
+}
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+body { margin: 0; font-size: var(--fs-base); line-height: 1.75; min-height: 100dvh; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { touch-action: manipulation; }
+::selection { background: var(--proof); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--proof); outline-offset: 3px; }
+input, textarea { caret-color: var(--proof); }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: var(--sp-4); top: -100px; background: var(--ink); color: var(--paper); padding: var(--sp-2) var(--sp-4); z-index: 100; }
+.skip-link:focus { top: var(--sp-4); }
+.wrap { width: 100%; max-width: calc(var(--maxw) + var(--margin) * 2); margin-inline: auto; padding-inline: var(--margin); }
+.muted { color: var(--ink-soft); }
+.data { font-family: var(--font-data); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+/* 赫蹏：只借排版規則，字體用本站的 */
+.heti { font-family: var(--font-body); max-width: 34em; line-height: 1.75; letter-spacing: 0.02em; }
+.heti p { margin-block: 0 0.75em; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border: 3px solid var(--paper); border-radius: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

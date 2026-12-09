@@ -1,0 +1,46 @@
+/* 由 DESIGN.md 產生。改值請同步更新 DESIGN.md。 */
+:root {
+  --paper: #f2efe7;
+  --paper-sunk: #e8e3d7;
+  --ink: #17150f;
+  --ink-soft: #55503f;
+  --rule: rgb(23 21 15 / 0.16);
+  --rule-strong: rgb(23 21 15 / 0.5);
+  --proof: #c8321a;
+  --proof-tint: rgb(200 50 26 / 0.08);
+  --ok: #1d5e45;
+  --ok-tint: rgb(29 94 69 / 0.08);
+  --c: #00a0e0;
+  --m: #e4007f;
+  --y: #ffe100;
+  --k: #17150f;
+
+  --font-display: "Noto Serif TC", "Songti TC", serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-figure: "Instrument Serif", "Noto Serif TC", serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.3125rem;
+  --fs-lg: 1.75rem;
+  --fs-xl: clamp(2rem, 1.4rem + 2.4vw, 2.5rem);
+  --fs-2xl: clamp(2.75rem, 1.6rem + 4.6vw, 4rem);
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  --radius: 2px;
+  --maxw: 1120px;
+  --gutter: 24px;
+  --margin: 20px;
+  --lift: 0 1px 0 var(--rule), 0 12px 24px -16px rgb(23 21 15 / 0.35);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;
+  --dur-ui: 200ms;
+  --dur-feedback: 240ms;
+}
+@media (min-width: 768px) { :root { --margin: 48px; } }
